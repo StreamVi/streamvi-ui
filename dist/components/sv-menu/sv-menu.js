@@ -1,174 +1,211 @@
-import { menuGroupStyles as e, menuHeaderStyles as t, menuItemStyles as n, menuListStyles as r, menuPaperStyles as i, menuRootStyles as a } from "./sv-menu.styles.js";
-import o from "@mui/material/Box";
-import { useDefaultProps as s } from "@mui/material/DefaultPropsProvider";
-import c from "clsx";
-import { mergeSx as l } from "merge-sx";
-import { Children as u, Fragment as d, cloneElement as f, createElement as p, forwardRef as m, isValidElement as h } from "react";
-import { jsx as g, jsxs as _ } from "react/jsx-runtime";
-import { mergeSlotProps as v } from "@mui/material/utils";
-import { c as y } from "react/compiler-runtime";
-import b from "@mui/material/ListItemIcon";
-import x from "@mui/material/ListItemText";
-import S from "@mui/material/ListSubheader";
-import C from "@mui/material/Menu";
-import w from "@mui/material/MenuItem";
-import { useTheme as T } from "@mui/material/styles";
+import e from "../shared/icons/check.js";
+import t from "../shared/icons/chevron-right.js";
+import { SvCheckbox as n } from "../sv-checkbox/sv-checkbox.js";
+import { menuAvatarStyles as r, menuGroupStyles as i, menuHeaderStyles as a, menuItemStyles as o, menuListStyles as s, menuLiveStyles as c, menuPaperStyles as l, menuRootStyles as u } from "./sv-menu.styles.js";
+import d from "@mui/material/Box";
+import { useDefaultProps as f } from "@mui/material/DefaultPropsProvider";
+import p from "clsx";
+import { mergeSx as m } from "merge-sx";
+import { Children as h, Fragment as g, cloneElement as _, createElement as v, forwardRef as y, isValidElement as b, useState as x } from "react";
+import { jsx as S, jsxs as C } from "react/jsx-runtime";
+import { mergeSlotProps as w } from "@mui/material/utils";
+import ee from "@mui/material/ListItemIcon";
+import te from "@mui/material/ListItemText";
+import T from "@mui/material/ListSubheader";
+import E from "@mui/material/Menu";
+import D from "@mui/material/MenuItem";
+import { useTheme as O } from "@mui/material/styles";
 // src/components/sv-menu/sv-menu.tsx
-function E(e, t) {
-	return u.map(e, (e) => h(e) ? e.type === d ? f(e, { children: E(e.props.children, t) }) : e.type === w ? f(e, {
-		className: c("SvMenu-item", t.className, e.props.className),
-		sx: l(n, t.sx, e.props.sx)
+function k(e, t) {
+	return h.map(e, (e) => b(e) ? e.type === g ? _(e, { children: k(e.props.children, t) }) : e.type === D ? _(e, {
+		className: p("SvMenu-item", t.className, e.props.className),
+		sx: m(o, t.sx, e.props.sx)
 	}) : e : e);
 }
-var D = m(function(n, u) {
-	let d = y(60), f = T(), p;
-	d[0] === Symbol.for("react.memo_cache_sentinel") ? (p = {
+var ne = y(function(o, h) {
+	let g = O(), _ = f({
 		props: {},
 		name: "MuiMenu"
-	}, d[0] = p) : p = d[0];
-	let m = s(p), h;
-	d[1] === Symbol.for("react.memo_cache_sentinel") ? (h = {
+	}), y = f({
 		props: {},
 		name: "SvMenu"
-	}, d[1] = h) : h = d[1];
-	let b = s(h), x;
-	d[2] === n ? x = d[3] : (x = {
-		props: n,
+	}), b = f({
+		props: o,
 		name: "SvMenu"
-	}, d[2] = n, d[3] = x);
-	let w = s(x), D;
-	d[4] === w ? D = d[5] : (D = {
-		props: w,
+	}), { items: ne, children: re, header: A, selectionMode: j, selectedIds: M, defaultSelectedIds: N = [], onSelectionChange: P, expandedIds: F, defaultExpandedIds: ie = [], onExpandedChange: ae, className: oe, sx: se, slotProps: I, ...L } = f({
+		props: b,
 		name: "MuiMenu"
-	}, d[4] = w, d[5] = D);
-	let A = s(D), j, M, N, P, F;
-	if (d[6] !== A) {
-		let { items: e, children: t, header: n, footer: r, className: i, sx: a, slotProps: o, ...s } = A;
-		N = n, M = r, j = i, F = o, P = s, d[6] = A, d[7] = j, d[8] = M, d[9] = N, d[10] = P, d[11] = F;
-	} else j = d[7], M = d[8], N = d[9], P = d[10], F = d[11];
-	let I;
-	d[12] === Symbol.for("react.memo_cache_sentinel") ? (I = {
+	}), R = f({
 		props: {},
 		name: "MuiMenuItem"
-	}, d[12] = I) : I = d[12];
-	let L = s(I), R, z;
-	if (d[13] !== M || d[14] !== N || d[15] !== n || d[16] !== L || d[17] !== m || d[18] !== b) {
-		let e = [
-			n,
-			b,
-			m
-		].find(O), t = e?.items === void 0 ? e?.children : e.items.map(k);
-		R = N != null || M != null, z = E(t, L), d[13] = M, d[14] = N, d[15] = n, d[16] = L, d[17] = m, d[18] = b, d[19] = R, d[20] = z;
-	} else R = d[19], z = d[20];
-	let B = z, V;
-	d[21] !== P.anchorOrigin || d[22] !== P.anchorReference || d[23] !== P.transformOrigin || d[24] !== f ? (V = (P.anchorReference ?? "anchorEl") === "anchorEl" && P.anchorOrigin === void 0 && P.transformOrigin === void 0 ? { transformOrigin: {
+	}), z = [
+		o,
+		y,
+		_
+	].find((e) => e.children !== void 0 || e.items !== void 0), [B, V] = x(N), [H, U] = x(ie), W = M ?? B, G = new Set(j === "single" ? W.slice(0, 1) : W), K = new Set(F ?? H), q = z?.items, J = (e) => e.disabled || e.selectable === !1 ? [] : e.items?.length ? e.items.flatMap(J) : [e.id], Y = (e, t, n = !K.has(t.id)) => {
+		let r = new Set(K);
+		n ? r.add(t.id) : r.delete(t.id);
+		let i = [...r];
+		F === void 0 && U(i), ae?.(e, i);
+	}, X = (e, t) => {
+		if (!j || t.selectable === !1) return;
+		let n = J(t);
+		if (!n.length || j === "single" && t.items?.length) return;
+		let r = new Set(G);
+		j === "single" ? (r.clear(), r.add(t.id)) : n.some((e) => G.has(e)) ? n.forEach((e) => r.delete(e)) : n.forEach((e) => r.add(e));
+		let i = [...r];
+		M === void 0 && V(i), P?.(e, i);
+	}, Z = (i, a = !1, o = !1) => i.flatMap((i) => {
+		let s = !!i.items?.length, l = a || i.disabled, u = J(i), f = s ? u.length > 0 && u.every((e) => G.has(e)) : G.has(i.id), m = s && !f && u.some((e) => G.has(e)), h = i.selectable !== !1 && (j === "multiple" || j === "single" && !s), _ = s && K.has(i.id);
+		return [/* @__PURE__ */ v(D, {
+			...i.slotProps?.item,
+			key: i.id,
+			className: p("SvMenu-dataItem", h && "SvMenu-choice", i.avatar != null && "SvMenu-avatarItem", i.slotProps?.item?.className),
+			disabled: l,
+			role: h ? j === "multiple" ? "menuitemcheckbox" : "menuitemradio" : i.slotProps?.item?.role ?? R.role ?? "menuitem",
+			selected: h ? f : i.slotProps?.item?.selected,
+			...h ? { "aria-checked": m ? "mixed" : f } : {},
+			"aria-expanded": s ? _ : i.slotProps?.item?.["aria-expanded"],
+			onClick: (e) => {
+				l || (s && !(e.target instanceof Element && e.target.closest(".SvMenu-checkboxControl")) ? Y(e, i) : X(e, i), i.onClick?.(e));
+			},
+			onKeyUp: (e) => {
+				i.slotProps?.item?.onKeyUp?.(e), s && j === "multiple" && e.key === " " && e.preventDefault();
+			},
+			onKeyDown: (e) => {
+				if (i.slotProps?.item?.onKeyDown?.(e), e.defaultPrevented || l || !s) return;
+				let t = g.direction === "rtl" ? "ArrowLeft" : "ArrowRight", n = g.direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+				e.key === t || e.key === n ? (e.preventDefault(), Y(e, i, e.key === t)) : e.key === " " && j === "multiple" && (e.preventDefault(), X(e, i));
+			}
+		}, (s || o) && /* @__PURE__ */ S(d, {
+			component: "span",
+			"aria-hidden": "true",
+			className: "SvMenu-chevron",
+			sx: {
+				width: 16,
+				height: 16,
+				display: "flex",
+				flexShrink: 0,
+				color: "var(--SvMenu-icon)"
+			},
+			children: s && /* @__PURE__ */ S(t, { sx: { transform: (() => {
+				if (_) return "rotate(90deg)";
+				if (g.direction === "rtl") return "rotate(180deg)";
+			})() } })
+		}), j === "multiple" && h && /* @__PURE__ */ S(d, {
+			component: "span",
+			className: "SvMenu-checkboxControl",
+			"aria-hidden": "true",
+			sx: {
+				display: "flex",
+				flexShrink: 0
+			},
+			onMouseDown: (e) => e.preventDefault(),
+			children: /* @__PURE__ */ S(n, {
+				checked: f,
+				indeterminate: m,
+				disabled: l,
+				tabIndex: -1,
+				slotProps: { input: {
+					tabIndex: -1,
+					"aria-hidden": !0,
+					disabled: !0,
+					readOnly: !0
+				} },
+				sx: {
+					pointerEvents: "none",
+					width: 16,
+					height: 16
+				}
+			})
+		}), i.avatar != null && /* @__PURE__ */ C(d, {
+			component: "span",
+			className: "SvMenu-avatar",
+			sx: r,
+			children: [i.avatar, i.live && /* @__PURE__ */ S(d, {
+				component: "span",
+				className: "SvMenu-live",
+				sx: c,
+				children: i.liveLabel ?? "Эфир"
+			})]
+		}), i.icon != null && /* @__PURE__ */ S(ee, {
+			className: "SvMenu-leadingIcon",
+			children: i.icon
+		}), /* @__PURE__ */ S(te, {
+			primary: i.label,
+			secondary: i.description,
+			slotProps: {
+				primary: { component: "div" },
+				secondary: { component: "div" }
+			}
+		}), j === "single" && h && !s && /* @__PURE__ */ S(d, {
+			component: "span",
+			"aria-hidden": "true",
+			className: "SvMenu-checkmark",
+			sx: {
+				width: 16,
+				height: 16,
+				display: "flex",
+				flexShrink: 0,
+				color: "var(--SvMenu-icon)"
+			},
+			children: f && /* @__PURE__ */ S(e, {})
+		})), ..._ ? Z(i.items ?? [], l, !0) : []];
+	}), ce = q === void 0 ? z?.children : Z(q), Q = A != null, $ = k(ce, R), le = (L.anchorReference ?? "anchorEl") === "anchorEl" && L.anchorOrigin === void 0 && L.transformOrigin === void 0 ? { transformOrigin: {
 		vertical: -8,
-		horizontal: f.direction === "rtl" ? "right" : "left"
-	} } : {}, d[21] = P.anchorOrigin, d[22] = P.anchorReference, d[23] = P.transformOrigin, d[24] = f, d[25] = V) : V = d[25];
-	let H = V, U;
-	d[26] === j ? U = d[27] : (U = c("SvMenu-root", j), d[26] = j, d[27] = U);
-	let W;
-	d[28] !== n.sx || d[29] !== m.sx || d[30] !== b.sx ? (W = l(a, m.sx, b.sx, n.sx), d[28] = n.sx, d[29] = m.sx, d[30] = b.sx, d[31] = W) : W = d[31];
-	let G = F?.paper, K;
-	d[32] !== R || d[33] !== G ? (K = v(G, {
-		className: "SvMenu-paper",
-		sx: l(i, R && {
-			display: "flex",
-			flexDirection: "column",
-			overflow: "hidden"
-		})
-	}), d[32] = R, d[33] = G, d[34] = K) : K = d[34];
-	let q = F?.list, J;
-	d[35] !== R || d[36] !== q ? (J = v(q, {
-		className: "SvMenu-list",
-		sx: l(r, R && {
-			display: "flex",
-			flexDirection: "column",
-			minHeight: 0,
-			overflow: "hidden"
-		})
-	}), d[35] = R, d[36] = q, d[37] = J) : J = d[37];
-	let Y;
-	d[38] !== F || d[39] !== K || d[40] !== J ? (Y = {
-		...F,
-		paper: K,
-		list: J
-	}, d[38] = F, d[39] = K, d[40] = J, d[41] = Y) : Y = d[41];
-	let X;
-	d[42] === N ? X = d[43] : (X = N != null && /* @__PURE__ */ g(S, {
-		role: "presentation",
-		disableSticky: !0,
-		className: "SvMenu-header",
-		sx: t,
-		children: N
-	}), d[42] = N, d[43] = X);
-	let Z;
-	d[44] !== B || d[45] !== R ? (Z = R ? /* @__PURE__ */ g(o, {
-		component: "li",
-		role: "none",
-		className: "SvMenu-body",
-		sx: {
-			minHeight: 0,
-			overflowY: "auto",
-			overflowX: "hidden",
-			flex: "1 1 auto"
-		},
-		children: /* @__PURE__ */ g(o, {
-			component: "ul",
-			role: "group",
-			sx: e,
-			children: B
-		})
-	}) : B, d[44] = B, d[45] = R, d[46] = Z) : Z = d[46];
-	let Q;
-	d[47] !== M || d[48] !== L ? (Q = M != null && /* @__PURE__ */ g(o, {
-		component: "li",
-		role: "none",
-		className: "SvMenu-footer",
-		sx: {
-			flexShrink: 0,
-			borderTop: "0.5px solid var(--SvMenu-stroke)"
-		},
-		children: /* @__PURE__ */ g(o, {
-			component: "ul",
-			role: "group",
-			sx: e,
-			children: E(M, L)
-		})
-	}), d[47] = M, d[48] = L, d[49] = Q) : Q = d[49];
-	let $;
-	return d[50] !== H || d[51] !== P || d[52] !== u || d[53] !== Y || d[54] !== X || d[55] !== Z || d[56] !== Q || d[57] !== U || d[58] !== W ? ($ = /* @__PURE__ */ _(C, {
-		...P,
-		...H,
-		ref: u,
-		className: U,
-		sx: W,
-		slotProps: Y,
-		children: [
-			X,
-			Z,
-			Q
-		]
-	}), d[50] = H, d[51] = P, d[52] = u, d[53] = Y, d[54] = X, d[55] = Z, d[56] = Q, d[57] = U, d[58] = W, d[59] = $) : $ = d[59], $;
-});
-function O(e) {
-	return e.children !== void 0 || e.items !== void 0;
-}
-function k(e) {
-	return /* @__PURE__ */ p(w, {
-		...e.slotProps?.item,
-		key: e.id,
-		disabled: e.disabled,
-		onClick: e.onClick
-	}, e.icon != null && /* @__PURE__ */ g(b, { children: e.icon }), e.description == null ? e.label : /* @__PURE__ */ g(x, {
-		primary: e.label,
-		secondary: e.description,
+		horizontal: g.direction === "rtl" ? "right" : "left"
+	} } : {};
+	return /* @__PURE__ */ C(E, {
+		...L,
+		...le,
+		ref: h,
+		className: p("SvMenu-root", oe),
+		sx: m(u, _.sx, y.sx, o.sx),
 		slotProps: {
-			primary: { component: "div" },
-			secondary: { component: "div" }
-		}
-	}));
-}
-export { D as SvMenu };
+			...I,
+			paper: w(I?.paper, {
+				className: "SvMenu-paper",
+				sx: m(l, Q && {
+					display: "flex",
+					flexDirection: "column",
+					overflow: "hidden"
+				})
+			}),
+			list: w(I?.list, {
+				className: "SvMenu-list",
+				sx: m(s, Q && {
+					display: "flex",
+					flexDirection: "column",
+					minHeight: 0,
+					overflow: "hidden"
+				})
+			})
+		},
+		children: [A != null && /* @__PURE__ */ S(T, {
+			role: "presentation",
+			disableSticky: !0,
+			className: "SvMenu-header",
+			sx: a,
+			children: A
+		}), Q ? /* @__PURE__ */ S(d, {
+			component: "li",
+			role: "none",
+			className: "SvMenu-body",
+			sx: {
+				minHeight: 0,
+				overflowY: "auto",
+				overflowX: "hidden",
+				flex: "1 1 auto"
+			},
+			children: /* @__PURE__ */ S(d, {
+				component: "ul",
+				role: "group",
+				sx: i,
+				children: $
+			})
+		}) : $]
+	});
+});
+export { ne as SvMenu };
 
 //# sourceMappingURL=sv-menu.js.map

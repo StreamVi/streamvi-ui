@@ -1,53 +1,61 @@
-import e from "clsx";
-import { mergeSx as t } from "merge-sx";
-import { forwardRef as n } from "react";
-import { jsx as r } from "react/jsx-runtime";
-import { mergeSlotProps as i } from "@mui/material/utils";
-import { c as a } from "react/compiler-runtime";
-import o from "@mui/material/Tooltip";
+import { svPalette as e } from "../../theme/palette.js";
+import { svTypography as t } from "../../theme/typography.js";
+import n from "clsx";
+import { mergeSx as r } from "merge-sx";
+import { forwardRef as i } from "react";
+import { jsx as a } from "react/jsx-runtime";
+import { mergeSlotProps as o } from "@mui/material/utils";
+import { c as s } from "react/compiler-runtime";
+import c from "@mui/material/Tooltip";
 // src/components/sv-tooltip/sv-tooltip.tsx
-var s = n(function(n, s) {
-	let c = a(19), l, u, d, f;
-	c[0] === n ? (l = c[1], u = c[2], d = c[3], f = c[4]) : ({className: l, sx: f, slotProps: d, ...u} = n, c[0] = n, c[1] = l, c[2] = u, c[3] = d, c[4] = f);
-	let p = d?.tooltip, m;
-	c[5] !== l || c[6] !== f || c[7] !== p ? (m = i(p, {
-		className: e("SvTooltip-root", l),
-		sx: t({
-			backgroundColor: "background.paper",
-			color: "text.primary",
-			border: "1px solid",
-			borderColor: "divider",
-			borderRadius: "8px",
-			p: "8px 12px",
-			maxWidth: 280,
-			fontSize: 12,
-			fontWeight: 400,
-			lineHeight: "16px",
-			letterSpacing: 0,
-			boxShadow: 2
-		}, f)
-	}), c[5] = l, c[6] = f, c[7] = p, c[8] = m) : m = c[8];
-	let h = d?.arrow, g;
-	c[9] === h ? g = c[10] : (g = i(h, { sx: {
-		color: "background.paper",
+var l = i(function(e, t) {
+	let i = s(19), l, u, p, m;
+	i[0] === e ? (l = i[1], u = i[2], p = i[3], m = i[4]) : ({className: l, sx: m, slotProps: p, ...u} = e, i[0] = e, i[1] = l, i[2] = u, i[3] = p, i[4] = m);
+	let h = p?.tooltip, g;
+	i[5] !== l || i[6] !== m || i[7] !== h ? (g = o(h, {
+		className: n("SvTooltip-root", l),
+		sx: r(d, m)
+	}), i[5] = l, i[6] = m, i[7] = h, i[8] = g) : g = i[8];
+	let _ = p?.arrow, v;
+	i[9] === _ ? v = i[10] : (v = o(_, { sx: {
+		color: f,
 		"&::before": {
 			border: "1px solid",
 			borderColor: "divider"
 		}
-	} }), c[9] = h, c[10] = g);
-	let _;
-	c[11] !== d || c[12] !== m || c[13] !== g ? (_ = {
-		...d,
-		tooltip: m,
-		arrow: g
-	}, c[11] = d, c[12] = m, c[13] = g, c[14] = _) : _ = c[14];
-	let v;
-	return c[15] !== u || c[16] !== s || c[17] !== _ ? (v = /* @__PURE__ */ r(o, {
+	} }), i[9] = _, i[10] = v);
+	let y;
+	i[11] !== p || i[12] !== g || i[13] !== v ? (y = {
+		...p,
+		tooltip: g,
+		arrow: v
+	}, i[11] = p, i[12] = g, i[13] = v, i[14] = y) : y = i[14];
+	let b;
+	return i[15] !== u || i[16] !== t || i[17] !== y ? (b = /* @__PURE__ */ a(c, {
 		...u,
-		ref: s,
-		slotProps: _
-	}), c[15] = u, c[16] = s, c[17] = _, c[18] = v) : v = c[18], v;
+		ref: t,
+		slotProps: y
+	}), i[15] = u, i[16] = t, i[17] = y, i[18] = b) : b = i[18], b;
 });
-export { s as SvTooltip };
+function u(t) {
+	return e(t).figma?.alphaBackblur ?? (t.vars ?? t).palette.background.paper;
+}
+function d(e) {
+	return {
+		backgroundColor: u,
+		color: "text.primary",
+		border: "1px solid",
+		borderColor: "divider",
+		borderRadius: "8px",
+		p: "4px 6px",
+		maxWidth: 280,
+		...t(e, "svBody2"),
+		boxShadow: 2
+	};
+}
+function f(t) {
+	return e(t).figma?.alphaBackblur ?? (t.vars ?? t).palette.background.paper;
+}
+export { l as SvTooltip };
 
 //# sourceMappingURL=sv-tooltip.js.map

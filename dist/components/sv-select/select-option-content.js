@@ -2,8 +2,8 @@ import e from "@mui/material/Box";
 import { useDefaultProps as t } from "@mui/material/DefaultPropsProvider";
 import { mergeSx as n } from "merge-sx";
 import { jsx as r, jsxs as i } from "react/jsx-runtime";
-import { c as a } from "react/compiler-runtime";
-import o from "@mui/material/Avatar";
+import a from "@mui/material/Avatar";
+import { c as o } from "react/compiler-runtime";
 // src/components/sv-select/select-option-content.tsx
 var s = {
 	display: "inline-flex",
@@ -19,7 +19,7 @@ var s = {
 	fontSize: "10px"
 };
 function l(l) {
-	let u = a(13), { label: d, avatar: f } = l, p;
+	let u = o(13), { label: d, avatar: f } = l, p;
 	u[0] === Symbol.for("react.memo_cache_sentinel") ? (p = {
 		props: {},
 		name: "MuiAvatar"
@@ -39,7 +39,7 @@ function l(l) {
 	let _;
 	u[4] !== f.sx || u[5] !== m.sx ? (_ = n(c, m.sx, f.sx), u[4] = f.sx, u[5] = m.sx, u[6] = _) : _ = u[6];
 	let v;
-	u[7] !== f || u[8] !== _ ? (v = /* @__PURE__ */ r(o, {
+	u[7] !== f || u[8] !== _ ? (v = /* @__PURE__ */ r(a, {
 		component: "span",
 		"aria-hidden": !0,
 		...f,

@@ -1,6 +1,6 @@
 {
   "name": "@streamvi.io/streamvi-ui-kit",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "private": false,
   "description": "StreamVi UI components for React and Material UI",
   "homepage": "https://github.com/StreamVi/streamvi-ui#readme",
@@ -30,7 +30,11 @@
       "types": "./dist/fonts.css.d.ts",
       "default": "./dist/fonts.css"
     },
-    "./fonts/inter.woff2": "./dist/fonts/inter.woff2"
+    "./fonts/inter.woff2": "./dist/fonts/inter.woff2",
+    "./compat/mui-exact-optional": {
+      "types": "./dist/compat/mui-exact-optional.d.mts",
+      "default": "./dist/compat/mui-exact-optional.mjs"
+    }
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
@@ -45,7 +49,6 @@
   "peerDependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

@@ -1,47 +1,47 @@
-import { chipStyles as e } from "./sv-chip.styles.js";
-import { useDefaultProps as t } from "@mui/material/DefaultPropsProvider";
-import n from "clsx";
-import { mergeSx as r } from "merge-sx";
-import { forwardRef as i } from "react";
-import { jsx as a } from "react/jsx-runtime";
-import o from "@mui/icons-material/CheckRounded";
-import { mergeSlotProps as s } from "@mui/material/utils";
-import c from "@mui/icons-material/CloseRounded";
+import e from "../shared/icons/check.js";
+import t from "../shared/icons/close.js";
+import { chipStyles as n } from "./sv-chip.styles.js";
+import { useDefaultProps as r } from "@mui/material/DefaultPropsProvider";
+import i from "clsx";
+import { mergeSx as a } from "merge-sx";
+import { forwardRef as o } from "react";
+import { jsx as s } from "react/jsx-runtime";
+import { mergeSlotProps as c } from "@mui/material/utils";
 import l from "@mui/material/Chip";
 // src/components/sv-chip/sv-chip.tsx
-var u = i(function(i, u) {
-	let d = t({
+var u = o(function(o, u) {
+	let d = r({
 		props: {},
 		name: "MuiChip"
-	}), f = t({
+	}), f = r({
 		props: {},
 		name: "SvChip"
-	}), p = t({
-		props: i,
+	}), p = r({
+		props: o,
 		name: "SvChip"
-	}), { selected: m, icon: h, avatar: g, deleteIcon: _ = /* @__PURE__ */ a(c, {}), className: v, sx: y, slotProps: b, color: x = "default", size: S = "medium", variant: C = "filled", ...w } = t({
+	}), { selected: m, icon: h, avatar: g, deleteIcon: _ = /* @__PURE__ */ s(t, {}), className: v, sx: y, slotProps: b, color: x = "default", size: S = "medium", variant: C, ...w } = r({
 		props: p,
 		name: "MuiChip"
-	}), T = w.clickable !== !1 && !!w.onClick || w.clickable, E = r((t) => e(t, {
+	}), T = w.clickable !== !1 && !!w.onClick || w.clickable, E = a((e) => n(e, {
 		color: x,
 		size: S,
-		variant: C
-	}), d.sx, f.sx, i.sx), D = (e) => s(i.slotProps?.[e], s(f.slotProps?.[e], d.slotProps?.[e] ?? {}));
-	return /* @__PURE__ */ a(l, {
+		variant: "filled"
+	}), d.sx, f.sx, o.sx), D = (e) => c(o.slotProps?.[e], c(f.slotProps?.[e], d.slotProps?.[e] ?? {}));
+	return /* @__PURE__ */ s(l, {
 		"aria-pressed": T && m !== void 0 ? m : void 0,
 		...w,
 		ref: u,
-		className: n("SvChip-root", m && "SvChip-selected", v),
+		className: i("SvChip-root", m && "SvChip-selected", v),
 		color: x,
 		size: S,
-		variant: C,
+		variant: "filled",
 		avatar: g,
-		icon: h ?? (m && !g ? /* @__PURE__ */ a(o, {}) : void 0),
+		icon: h ?? (m && !g ? /* @__PURE__ */ s(e, {}) : void 0),
 		deleteIcon: _,
 		sx: E,
 		slotProps: {
-			root: s(D("root"), { sx: E }),
-			label: s(D("label"), { sx: {
+			root: c(D("root"), { sx: E }),
+			label: c(D("label"), { sx: {
 				padding: 0,
 				minWidth: 0,
 				"&:empty": { display: "none" }

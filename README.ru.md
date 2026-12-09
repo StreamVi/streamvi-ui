@@ -8,15 +8,28 @@
 
 [English version](./README.md)
 
-[История изменений](CHANGELOG.md) — значимые изменения и инструкции миграции публичного пакета (на английском).
-
-StreamVi UI Kit — библиотека из 14 React-компонентов на Material UI для создания интерфейсов StreamVi и плагинов в едином визуальном стиле, со светлой и тёмной темами и поддержкой TypeScript.
+StreamVi UI Kit — библиотека React-компонентов на Material UI для создания интерфейсов StreamVi и плагинов в едином визуальном стиле, со светлой и тёмной темами и поддержкой TypeScript.
 
 > **BREAKING CHANGE — существенная переработка.** В этой версии прежняя реализация на Base UI заменена на Material UI. Изменились подключение темы, свойства компонентов, события и способы настройки оформления. Перед обновлением существующих приложений потребуется миграция; см. [Переход с предыдущей версии](#переход-с-предыдущей-версии).
 
-## Установка
+## Типографика
 
-Публичный пакет принадлежит npm-организации **streamvi.io**.
+`createSvTheme` содержит типизированные варианты MUI `svHeader1`, `svHeader2`, `svHeader3`, `svHeader3Medium`, `svBody1`, `svBody1Medium`, `svBody2`, `svBody2Medium`. Компоненты кита используют эти варианты; настраивайте их через `typography` в `createSvTheme`. Локальный `sx` сохраняет приоритет. Заголовки: 20/32, 18/24 и 15/24 px; основной текст: 13/24 и 12/16 px. Regular — 400, Medium — 500. Стандартные варианты MUI сохраняются.
+
+```tsx
+import Typography from '@mui/material/Typography';
+import { createSvTheme } from '@streamvi.io/streamvi-ui-kit';
+
+const theme = createSvTheme({ typography: { svBody1: { fontSize: '14px' } } });
+// Передайте theme в SvThemeProvider или MUI ThemeProvider.
+<Typography variant="svHeader3Medium" component="h2">
+    Настройки
+</Typography>;
+```
+
+`svTypography(theme, variant)` поддерживает резервные настройки в обычных темах MUI, `svTypographyVariants` предоставляет метрики Figma, `SvTypographyVariant` — тип имени варианта. Подключите CSS-файл Inter либо свой шрифт. Дополнительный вариант темы `svButtonText` (13/16 px, 500) сохраняет размеры компактных text buttons. Инициалы селекта сохраняют исходный локальный размер шрифта 10 px внутри аватара 16 px.
+
+## Установка
 
 ```sh
 npm install @streamvi.io/streamvi-ui-kit
@@ -24,28 +37,40 @@ npm install @streamvi.io/streamvi-ui-kit
 
 В приложении должны быть доступны совместимые peer-зависимости:
 
-| Пакет                                  | Поддерживаемый диапазон |
-| -------------------------------------- | ----------------------- |
-| `react`, `react-dom`                   | `^19.3.0`               |
-| `@mui/material`, `@mui/icons-material` | `^9.5.0`                |
-| `@emotion/react`                       | `^11.14.0`              |
-| `@emotion/styled`                      | `^11.14.1`              |
+| Пакет                | Поддерживаемый диапазон |
+| -------------------- | ----------------------- |
+| `react`, `react-dom` | `^19.3.0`               |
+| `@mui/material`      | `^9.5.0`                |
+| `@emotion/react`     | `^11.14.0`              |
+| `@emotion/styled`    | `^11.14.1`              |
 
 npm 7+ автоматически устанавливает обязательные peer-зависимости, если это поведение не отключено. Для явной установки:
 
 ```sh
-npm install react@^19.3.0 react-dom@^19.3.0 @mui/material@^9.5.0 @mui/icons-material@^9.5.0 @emotion/react@^11.14.0 @emotion/styled@^11.14.1
+npm install react@^19.3.0 react-dom@^19.3.0 @mui/material@^9.5.0 @emotion/react@^11.14.0 @emotion/styled@^11.14.1
 ```
+
+`@mui/icons-material` необязателен. Для примеров, которые импортируют иконки из него, установите его отдельно: `npm install @mui/icons-material@^9.5.0`.
 
 Минимальная поддерживаемая версия React и React DOM — 19.3.0. При переходе с React 19.2 обновите оба пакета вместе.
 
-Декларации TypeScript поддерживают `moduleResolution: Bundler` и `NodeNext`. В MUI 9.5 сочетание `exactOptionalPropertyTypes: true` и `skipLibCheck: false` вызывает ошибки в декларациях Collapse/Fade. Используйте `skipLibCheck: true` с точной проверкой optional-свойств либо отключите `exactOptionalPropertyTypes` при проверке всех деклараций зависимостей. Проверки npm-пакета охватывают обе конфигурации.
+Декларации TypeScript поддерживают `moduleResolution: Bundler` и `NodeNext`. Чистая установка проверяется без изменения peers: использование API — с `strict: true`, `exactOptionalPropertyTypes: true` и `skipLibCheck: true`; декларации зависимостей — также с `skipLibCheck: false` и `exactOptionalPropertyTypes: false`.
+
+Для сочетания **`exactOptionalPropertyTypes: true` и `skipLibCheck: false`** в MUI 9.5/9.6 есть ошибка optional-типа `easing` в Collapse/Fade. Только этому строгому режиму нужно явное идемпотентное исправление после установки зависимостей (повторяйте после переустановки MUI):
+
+```sh
+node --input-type=module -e "import('@streamvi.io/streamvi-ui-kit/compat/mui-exact-optional').then(m => m.patchMuiEasing()).then(console.log)"
+```
+
+Исправление добавляет недостающий `undefined` только в декларации EasingProps обоих модульных форматов. Исполняемый код не меняется; неизвестный формат отклоняется без записи. Ни импорт точки входа, ни установка пакета не применяют исправление. Проверки устанавливают тот же архив и версии peers во второе приложение, явно запускают патч и отдельно проверяют строгие декларации. Отчёт указывает версию MUI, режимы компилятора и изменённые файлы; production build и браузерные проверки работают в первом непатченном приложении.
 
 Если приложение уже использует MUI и Emotion, сохраните его прямые зависимости и согласуйте их версии с этими диапазонами, чтобы приложение и UI Kit использовали совместимые экземпляры библиотек.
 
-Фиксированная версия: `npm install @streamvi.io/streamvi-ui-kit@2.0.1`. Готовая сборка из GitHub: `npm install github:StreamVi/streamvi-ui#v2.0.1 --allow-git=all`. В npm 12 Git-зависимости требуют явного разрешения; для установки из registry этот флаг не нужен. Проверка обновлений: `npm outdated @streamvi.io/streamvi-ui-kit`. [Теги версий](https://github.com/StreamVi/streamvi-ui/tags).
+Если пакет недоступен в npm, установите версию из GitHub, содержащую собранный пакет:
 
-**Переход на версию 2:** замените зависимость и все импорты `@streamvi/streamvi-ui-kit` на `@streamvi.io/streamvi-ui-kit`, включая `/fonts.css`. Удалите старую привязку registry для `@streamvi`, если она больше не нужна. Переименование не меняет API React-компонентов. Для приватного GitLab Registry настройте новый scope `@streamvi.io`.
+```sh
+npm install github:StreamVi/streamvi-ui
+```
 
 ## Быстрый старт
 
@@ -83,20 +108,22 @@ export function App() {
 | `SvNumberField` | `value/defaultValue: number \| null`, `onChange(event, value)`, `min`, `max`, `step`, `readOnly`         |
 | `SvRadio`       | `checked/defaultChecked`, `onChange(event, checked)`, `disabled`, `color`, `size`                        |
 | `SvRadioGroup`  | `options` или `children`, `value/defaultValue`, `onChange`, `row`, `label`, `helperText`                 |
-| `SvSelect`      | `options` или `children`, `value/defaultValue`, `onChange`, `multiple`, `renderValue`                    |
+| `SvSelect`      | `options` или `children`, `value/defaultValue`, `onChange`, `renderValue`                                |
 | `SvSlider`      | `value/defaultValue: number \| number[]`, `min`, `max`, `step`, `marks`, `onChange`, `onChangeCommitted` |
 | `SvSwitch`      | `checked/defaultChecked`, `onChange(event, checked)`, `disabled`, `readOnly`, `color`, `size`            |
-| `SvMenu`        | `items` или `children`, `anchorEl`, `open`, `onClose`, `header`, `footer`                                |
+| `SvMenu`        | `items` или `children`, `anchorEl`, `open`, `onClose`, `header`                                          |
 | `SvTagInput`    | `value/defaultValue: string[]`, `onChange`, `inputValue`, `onInputChange`, `options`, `clearText`        |
 | `SvTooltip`     | `title`, триггер в `children`, `placement`, `open`, `onOpen`, `onClose`, `arrow`                         |
 
-`SvButton` использует варианты MUI: `contained` (по умолчанию), `outlined` и `text`. Фирменное оформление выбирается через `appearance`: `default`, `secondary`, `tooltip`, `server`, `serverSecondary`, `nerf`, `nerfSecondary`. Для опасных действий используйте `color="error"`, для зелёных кнопок — `color="success"`. Кнопки с одной иконкой представлены отдельным компонентом `SvIconButton` с `appearance="default"` или `"webinar"`.
+`SvIconButton` поддерживает только `small` (28 × 28 px) и `medium` (36 × 36 px); AI всегда 36 × 36 px. У `SvSwitch` нет состояния с пользовательскими иконками. `SvSlider` — только горизонтальный, размера `medium`.
+
+`SvButton` использует варианты MUI: `contained` (по умолчанию) и `text`. Фирменное оформление выбирается через `appearance`: `default`, `secondary`, `success`, `tooltip`, `server`, `serverSecondary`, `nerf`, `nerfSecondary`, `ai`. Для опасных действий используйте `color="error"`, для зелёных кнопок — `color="success"`. Кнопки с одной иконкой представлены отдельным компонентом `SvIconButton` с `appearance="default"`, `"webinar"` или `"ai"`.
 
 Для управляемых компонентов обновляйте `value` или `checked` в обработчике изменения; для неуправляемого состояния используйте `defaultValue` или `defaultChecked`. Сохраняйте выбранный режим на протяжении жизни компонента. Для стандартных событий сохраняются соответствующие сигнатуры MUI.
 
 ## Примеры использования
 
-Размещайте каждый пример внутри `SvThemeProvider`, как в быстром старте. Четыре примера охватывают все 14 компонентов. Базовое оформление стандартных подписей, иконок, пунктов списков и тегов задают сами компоненты.
+Размещайте каждый пример внутри `SvThemeProvider`, как в быстром старте. Примеры знакомят с базовыми элементами форм; полный каталог доступен в Storybook. Базовое оформление стандартных подписей, иконок, пунктов списков и тегов задают сами компоненты.
 
 ### Кнопки, чип и подсказка
 
@@ -246,7 +273,7 @@ export function ListsExample() {
 }
 ```
 
-`SvSelect` принимает либо `options`, либо `children` с MUI `MenuItem`. Для нативного режима используйте `native` и `children` с HTML `option`. При `multiple` передавайте массив значений. Видимую подпись и пояснение создают внешние MUI `FormControl`, `FormLabel/InputLabel` и `FormHelperText`; связывайте их через `labelId` и `aria-describedby`. Один prop `label` у Select не создаёт видимую подпись. Для placeholder используйте `displayEmpty` и `renderValue`.
+`SvSelect` принимает либо `options`, либо `children` с MUI `MenuItem`. Для нативного режима используйте `native` и `children` с HTML `option`. Поддерживается только одиночный выбор. Для встроенных подписи и пояснения SvField используйте `label` и `helperText`. Внешние подписи и пояснения MUI связывайте через `labelId` и `aria-describedby`. Для placeholder используйте `displayEmpty` и `renderValue`.
 
 `SvTagInput` принимает массивы строк и поддерживает подсказки и свободный ввод. Добавление тега — Enter или выбор подсказки; удаление — кнопка тега, Backspace/Delete или действие очистки. Теги (`value/onChange`) и текст ввода (`inputValue/onInputChange`) управляются независимо. Обрезку пробелов и удаление дубликатов без учёта регистра выполняет приложение.
 
@@ -330,11 +357,17 @@ export function CustomThemeExample() {
 
 `createSvTheme()` без параметров создаёт обычную светлую тему. Для переключения схем в собственной теме настройте `cssVariables` и обе `colorSchemes`, как в примере. Разные цвета палитры задавайте в `colorSchemes.light/dark.palette`; верхнеуровневый `palette` имеет приоритет для основной схемы. Общие переопределения токенов `sv` действуют в обеих схемах.
 
+`createSvTheme()` возвращает `SvTheme`, гарантирующий роли палитры, типографику и токены `sv` кита. CSS-переменные появляются только при их включении; `vars` остаётся необязательным. Импорт кита не добавляет эти гарантии результату MUI `createTheme()`. Собственные расширения палитры приложения сохраняют поддержку.
+
+`useSvTheme()` возвращает активную общую MUI `Theme`: провайдер может использовать произвольную тему. Применяйте `useSvTheme<SvTheme>()` только внутри провайдера, где приложение гарантирует тему `createSvTheme()`; generic не проверяет её во время исполнения. Для произвольной темы используйте стандартные роли MUI либо `svTypography(theme, variant)` для fallback типографики.
+
 `useSvTheme()` возвращает активную тему. Доступны публичные типы `SvTheme`, `SvThemeOptions`, `SvTokens`, `SvColorMode`, `SvStorageManager`, `SvThemeProviderProps`. Компоненты также работают с обычным MUI `ThemeProvider`; стандартная тема MUI может не содержать токены StreamVi, тогда компоненты используют палитру MUI. Фирменное оформление применяется к компонентам `Sv*`; обычные MUI-компоненты сохраняют собственные стили.
 
 Вложенный провайдер наследует контекст режима внешнего провайдера. Начальный режим и сохранение выбора задавайте у владельца этого контекста. `disableNestedContext` нужен только для независимого режима. Если две темы создают отдельные CSS-переменные, используйте разные `cssVarPrefix`, общий селектор и одного владельца режима.
 
 Для серверного рендеринга настройте начальный атрибут схемы и Emotion cache в приложении по [руководству MUI по SSR](https://mui.com/material-ui/guides/server-rendering/) и [инициализации цветовой схемы](https://mui.com/material-ui/react-init-color-scheme-script/). `noSsr` предназначен для клиентского рендеринга и не устраняет расхождения при гидратации.
+
+Для Next.js App Router импортируйте компоненты кита из модуля с `'use client'`. Оберните содержимое layout в `AppRouterCacheProvider` MUI и задайте `injectFirst={false}` для `SvThemeProvider`, чтобы сохранить его Emotion cache. Настройте `InitColorSchemeScript` с теми же селектором и ключами хранения, что и провайдер (`data-mui-color-scheme`, `sv-mode`, `sv-color-scheme` по умолчанию). Проверки выпуска включают production-потребитель Next.js 16 App Router, серверные HTML/стили и гидратацию в Chromium, Firefox и WebKit. Отдельного React Server Components API кит не предоставляет.
 
 ## Настройка оформления и доступность
 
@@ -385,21 +418,21 @@ export function CustomizedExample() {
 
 **Обновление содержит несовместимые изменения.** Переход с Base UI на Material UI меняет API компонентов и способы настройки оформления. Перед обновлением пересмотрите существующие использования и CSS-селекторы; прежняя DOM-структура и типы Base UI не являются поддерживаемыми контрактами этой версии.
 
-| Прежнее использование                                                                    | Актуальный API / необходимое изменение                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Импорт `@streamvi.io/streamvi-ui-kit/style.css`                                          | Удалите его; стили подключаются через MUI/Emotion. Необязательный импорт `fonts.css` сохраняется.                                                                                                                                       |
-| Подключение без провайдера темы                                                          | Используйте `SvThemeProvider` для темы StreamVi либо совместимый MUI `ThemeProvider`.                                                                                                                                                   |
-| Button `styleType`, фирменные значения `variant`, размер `default`                       | Используйте MUI `variant="contained"`, `"outlined"` или `"text"`, `color`, фирменный `appearance` и размер `medium`. Прежний `variant="primary"` заменяется на `variant="contained" color="primary"`, `important` — на `color="error"`. |
-| Button `leftIcon/rightIcon`, `isPending`                                                 | Используйте `startIcon/endIcon`, `loading`.                                                                                                                                                                                             |
-| Оформление icon/webinar у `SvButton`                                                     | Используйте `SvIconButton` или `SvIconButton appearance="webinar"` с доступным именем.                                                                                                                                                  |
-| Checkbox/Switch `labelContent`                                                           | Используйте внешний `FormControlLabel` либо HTML `label`.                                                                                                                                                                               |
-| Select `itemList`, встроенные подпись/пояснение                                          | Используйте `options` либо дочерние MUI `MenuItem`; подписи/пояснения разместите во внешних компонентах формы, связанных через `labelId` и `aria-describedby`.                                                                          |
-| `innerProps` и прежние внутренние CSS-селекторы                                          | Используйте поддерживаемые `sx`, `slotProps`, классы MUI и `MenuProps` для всплывающего списка Select.                                                                                                                                  |
-| Текстовый `error` или `isInvalid`                                                        | Используйте булевый `error` и `helperText`.                                                                                                                                                                                             |
-| Верхнеуровневые `readOnly`, `startAdornment/endAdornment` у поля                         | Используйте `slotProps.input`; атрибуты нативного поля передавайте в `slotProps.htmlInput`. У `SvNumberField` сохраняется верхнеуровневый `readOnly`.                                                                                   |
-| TagInput `defaultState/onChangeValue` и встроенная нормализация                          | Используйте `defaultValue/onChange(event, tags, reason, details)`; обрезку пробелов и удаление дубликатов реализуйте в приложении.                                                                                                      |
-| Tooltip `trigger/children`                                                               | Передавайте триггер через `children`, содержимое подсказки — через `title`.                                                                                                                                                             |
-| Menu `triggerButton`, автоматическое закрытие после выбора, причина закрытия `itemClick` | Создайте отдельный триггер; управляйте `anchorEl/open/onClose` и закрывайте меню из `onClick` пункта. Удалите обработку `itemClick`.                                                                                                    |
+| Прежнее использование                                                                    | Актуальный API / необходимое изменение                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Импорт `@streamvi.io/streamvi-ui-kit/style.css`                                          | Удалите его; стили подключаются через MUI/Emotion. Необязательный импорт `fonts.css` сохраняется.                                                                                                                         |
+| Подключение без провайдера темы                                                          | Используйте `SvThemeProvider` для темы StreamVi либо совместимый MUI `ThemeProvider`.                                                                                                                                     |
+| Button `styleType`, фирменные значения `variant`, размер `default`                       | Используйте MUI `variant="contained"` или `"text"`, `color`, фирменный `appearance` и размер `medium`. Прежний `variant="primary"` заменяется на `variant="contained" color="primary"`, `important` — на `color="error"`. |
+| Button `leftIcon/rightIcon`, `isPending`                                                 | Используйте `startIcon/endIcon`, `loading`.                                                                                                                                                                               |
+| Оформление icon/webinar у `SvButton`                                                     | Используйте `SvIconButton` или `SvIconButton appearance="webinar"` с доступным именем.                                                                                                                                    |
+| Checkbox/Switch `labelContent`                                                           | Используйте внешний `FormControlLabel` либо HTML `label`.                                                                                                                                                                 |
+| Select `itemList`, встроенные подпись/пояснение                                          | Используйте `options` либо дочерние MUI `MenuItem`; подписи/пояснения разместите во внешних компонентах формы, связанных через `labelId` и `aria-describedby`.                                                            |
+| `innerProps` и прежние внутренние CSS-селекторы                                          | Используйте поддерживаемые `sx`, `slotProps`, классы MUI и `MenuProps` для всплывающего списка Select.                                                                                                                    |
+| Текстовый `error` или `isInvalid`                                                        | Используйте булевый `error` и `helperText`.                                                                                                                                                                               |
+| Верхнеуровневые `readOnly`, `startAdornment/endAdornment` у поля                         | Используйте `slotProps.input`; атрибуты нативного поля передавайте в `slotProps.htmlInput`. У `SvNumberField` сохраняется верхнеуровневый `readOnly`.                                                                     |
+| TagInput `defaultState/onChangeValue` и встроенная нормализация                          | Используйте `defaultValue/onChange(event, tags, reason, details)`; обрезку пробелов и удаление дубликатов реализуйте в приложении.                                                                                        |
+| Tooltip `trigger/children`                                                               | Передавайте триггер через `children`, содержимое подсказки — через `title`.                                                                                                                                               |
+| Menu `triggerButton`, автоматическое закрытие после выбора, причина закрытия `itemClick` | Создайте отдельный триггер; управляйте `anchorEl/open/onClose` и закрывайте меню из `onClick` пункта. Удалите обработку `itemClick`.                                                                                      |
 
 Проверяйте обработчики событий вместе с названиями свойств: `SvField` получает событие, `SvNumberField` — `(event, numberOrNull)`, а `SvTagInput` использует колбэки MUI Autocomplete. Примеры выше и [Storybook](https://ui.streamvi.io) показывают актуальное использование компонентов.
 
@@ -413,4 +446,30 @@ export function CustomizedExample() {
 - [Документация API StreamVi](https://dev.streamvi.io)
 - [Руководство по созданию плагинов StreamVi](https://streamvi.io/ru/docs/dev)
 - [Сообщество разработчиков StreamVi в Telegram](https://t.me/streamvi_plugins)
-- [Репозиторий GitLab](https://gitlab.collabox.dev/streamvi/streamvi-ui-kit)
+- [Репозиторий GitHub](https://github.com/StreamVi/streamvi-ui)
+
+[История изменений](CHANGELOG.md) — значимые изменения и инструкции миграции публичного пакета (на английском).
+
+## Выбор, команды диалогов и роутинг
+
+- Команды `SvDialogFlow` принадлежат одному открытию. Команды и callbacks переходов прежнего открытия не могут изменить новый flow.
+- Групповой выбор `SvMenu` включает только enabled/selectable дочерние пункты. `selectable: false` сохраняет самостоятельное действие и исключает его из выборки и расчёта чекбокса группы.
+- `SvProjectSelect` показывает `chooseLabel` без чужого ID, если явно заданный `value`/`defaultValue` отсутствует в `projects`. При пустом списке `onCreateProject` доступен через меню. Автономный компонент без начального ID сохраняет первый доступный проект по умолчанию.
+- Ссылки `SvSidebarFooter` учитывают `components.MuiButtonBase.defaultProps.LinkComponent`: роутер приложения может переходить без перезагрузки. Без адаптера сохраняются native `href`, `target`, `rel`; строки без `href` остаются кнопками.
+- Встроенное AI-действие `SvDialog` disabled без `onAskAi`. Переданный `headerEnd` сохраняет собственное поведение, `destructive` скрывает AI. Обе AI-кнопки имеют нейтральное disabled-оформление без свечения; их размеры сохранены. Default и hover используют одну голубую иконку из Figma.
+
+## Загрузка кнопок
+
+AI-кнопки и `SvSocialLink` поставляют готовую SVG-разметку, включая disabled-иконки и подложки социальных значков. Они работают при `img-src 'self'` без разрешения `data:` и установки SVG-loader в приложении. Публичные props, рисунки и размеры сохранены. Политику для собственных изображений и аватаров настраивает приложение.
+
+Все оформления `SvButton` по умолчанию используют анимированные полосы соответствующего цвета, включая AI, success и вариант text. При загрузке нижняя подсветка отключена, у градиентных оформлений остаётся однотонная основа с полосами. Содержимое и размеры сохраняются при загрузке; кнопка disabled и предоставляет `aria-busy` и именованный `progressbar`. Явные `loadingIndicator`/`loadingPosition`, в том числе из темы, сохраняют загрузку MUI. Цвет полос можно локально изменить через `--SvButton-loadingStripe` в `sx`. Reduced motion останавливает движение; индикатор `SvIconButton` сохраняется.
+
+## Переиспользование навигации
+
+Открытые панели ProjectSelect/PlanUsage следуют изменениям размеров контейнера, сохраняя отступ 4 px и настройки paper. Необязательные `getProgressLabel(item)` и `getDetailLabel(item)` у PlanUsage позволяют полностью локализовать формулировки; прежние шаблоны остаются по умолчанию.
+
+У строк Footer есть необязательный стабильный `id`: он сохраняет DOM и фокус при вставке, перестановке и переводе. Без ID используется `href` или `label`; передавайте ID для повторяющихся строк и изменяемых подписей действий. Инициалы проекта сохраняют целую Unicode-графему, включая составные emoji; собственный avatar имеет приоритет.
+
+Пресет `width` диалога управляет футером и при изменении ширины через `slotProps.paper.sx.width`. Иное расположение можно задать через `slotProps.actions.sx`; иконочные кнопки сохраняют размер.
+
+`@mui/icons-material` необязателен. Установите его только если приложение использует этот пакет, в том числе для примеров иконок из README: `npm install @mui/icons-material@^9.5.0`. Собственные иконки кита не требуют отдельного пакета.

@@ -1,45 +1,46 @@
-import { iconButtonStyles as e } from "./sv-icon-button.styles.js";
-import { useDefaultProps as t } from "@mui/material/DefaultPropsProvider";
-import n from "clsx";
-import { mergeSx as r } from "merge-sx";
-import { forwardRef as i } from "react";
-import { jsx as a } from "react/jsx-runtime";
-import o from "@mui/material/IconButton";
+import { AiButtonIcon as e } from "../shared/ai-button-icon.js";
+import { iconButtonStyles as t } from "./sv-icon-button.styles.js";
+import { useDefaultProps as n } from "@mui/material/DefaultPropsProvider";
+import r from "clsx";
+import { mergeSx as i } from "merge-sx";
+import { forwardRef as a } from "react";
+import { jsx as o } from "react/jsx-runtime";
+import s from "@mui/material/IconButton";
 // src/components/sv-icon-button/sv-icon-button.tsx
-var s = i(function(i, s) {
-	let c = t({
+var c = a(function(a, c) {
+	let l = n({
 		props: {},
 		name: "MuiIconButton"
-	}), l = t({
+	}), u = n({
 		props: {},
 		name: "SvIconButton"
-	}), u = t({
-		props: i,
+	}), d = n({
+		props: a,
 		name: "SvIconButton"
-	}), { appearance: d = "default", color: f = "default", size: p = "medium", loading: m = null, children: h, className: g, ..._ } = t({
-		props: u,
+	}), { appearance: f = "default", color: p = "default", size: m = "medium", loading: h = null, children: g, className: _, ...v } = n({
+		props: d,
 		name: "MuiIconButton"
-	});
-	return /* @__PURE__ */ a(o, {
-		..._,
-		ref: s,
-		color: f,
-		size: p,
-		loading: m,
-		"aria-busy": m ? !0 : _["aria-busy"],
-		className: n("SvIconButton-root", `SvIconButton-appearance-${d}`, g),
-		sx: r((t) => e(t, {
-			appearance: d,
-			color: f,
-			size: p,
-			loading: m
-		}), c.sx, l.sx, i.sx),
-		children: /* @__PURE__ */ a("span", {
+	}), y = f !== "ai" && m === "small" ? "small" : "medium";
+	return /* @__PURE__ */ o(s, {
+		...v,
+		ref: c,
+		color: p,
+		size: y,
+		loading: h,
+		"aria-busy": h ? !0 : v["aria-busy"],
+		className: r("SvIconButton-root", `SvIconButton-appearance-${f}`, _),
+		sx: i((e) => t(e, {
+			appearance: f,
+			color: p,
+			size: y,
+			loading: h
+		}), l.sx, u.sx, a.sx),
+		children: /* @__PURE__ */ o("span", {
 			className: "SvIconButton-icon",
-			children: h
+			children: g === void 0 && f === "ai" ? /* @__PURE__ */ o(e, { circular: !0 }) : g
 		})
 	});
 });
-export { s as SvIconButton };
+export { c as SvIconButton };
 
 //# sourceMappingURL=sv-icon-button.js.map

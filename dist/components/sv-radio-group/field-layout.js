@@ -1,62 +1,60 @@
-import { mergeSx as e } from "merge-sx";
-import { forwardRef as t } from "react";
-import { jsx as n } from "react/jsx-runtime";
-import r from "@mui/material/FormControl";
-import i from "@mui/material/FormHelperText";
-import { c as a } from "react/compiler-runtime";
-import o from "@mui/material/FormLabel";
+import { svTypography as e } from "../../theme/typography.js";
+import { mergeSx as t } from "merge-sx";
+import { forwardRef as n } from "react";
+import { jsx as r } from "react/jsx-runtime";
+import i from "@mui/material/FormControl";
+import a from "@mui/material/FormHelperText";
+import { c as o } from "react/compiler-runtime";
+import s from "@mui/material/FormLabel";
 // src/components/sv-radio-group/field-layout.tsx
-var s = {
+var c = {
 	gap: "4px",
 	minWidth: 0,
 	color: "text.primary",
 	fontFamily: "fontFamily"
-}, c = {
-	fontSize: 12,
-	lineHeight: "16px",
-	fontWeight: 500,
+}, l = (t) => ({
+	...e(t, "svBody2Medium"),
 	color: "text.primary",
 	"&.Mui-focused:not(.Mui-error):not(.Mui-disabled)": { color: "secondary.main" },
 	"&.Mui-disabled": { color: "text.secondary" }
-}, l = {
+}), u = (t) => ({
 	margin: 0,
-	fontSize: 13,
-	lineHeight: "20px",
+	...e(t, "svBody1"),
 	"&.Mui-disabled": { color: "text.secondary" }
-}, u = t(function(t, i) {
-	let o = a(9), c, l;
-	o[0] === t ? (c = o[1], l = o[2]) : ({sx: l, ...c} = t, o[0] = t, o[1] = c, o[2] = l);
+}), d = n(function(e, n) {
+	let a = o(9), s, l;
+	a[0] === e ? (s = a[1], l = a[2]) : ({sx: l, ...s} = e, a[0] = e, a[1] = s, a[2] = l);
 	let u;
-	o[3] === l ? u = o[4] : (u = e(s, l), o[3] = l, o[4] = u);
+	a[3] === l ? u = a[4] : (u = t(c, l), a[3] = l, a[4] = u);
 	let d;
-	return o[5] !== c || o[6] !== i || o[7] !== u ? (d = /* @__PURE__ */ n(r, {
-		...c,
-		ref: i,
-		sx: u
-	}), o[5] = c, o[6] = i, o[7] = u, o[8] = d) : d = o[8], d;
-}), d = t(function(t, r) {
-	let i = a(9), s, l;
-	i[0] === t ? (s = i[1], l = i[2]) : ({sx: l, ...s} = t, i[0] = t, i[1] = s, i[2] = l);
-	let u;
-	i[3] === l ? u = i[4] : (u = e(c, l), i[3] = l, i[4] = u);
-	let d;
-	return i[5] !== s || i[6] !== r || i[7] !== u ? (d = /* @__PURE__ */ n(o, {
+	return a[5] !== s || a[6] !== n || a[7] !== u ? (d = /* @__PURE__ */ r(i, {
 		...s,
-		ref: r,
+		ref: n,
 		sx: u
-	}), i[5] = s, i[6] = r, i[7] = u, i[8] = d) : d = i[8], d;
-}), f = t(function(t, r) {
-	let o = a(9), s, c;
-	o[0] === t ? (s = o[1], c = o[2]) : ({sx: c, ...s} = t, o[0] = t, o[1] = s, o[2] = c);
+	}), a[5] = s, a[6] = n, a[7] = u, a[8] = d) : d = a[8], d;
+}), f = n(function(e, n) {
+	let i = o(9), a, c;
+	i[0] === e ? (a = i[1], c = i[2]) : ({sx: c, ...a} = e, i[0] = e, i[1] = a, i[2] = c);
 	let u;
-	o[3] === c ? u = o[4] : (u = e(l, c), o[3] = c, o[4] = u);
+	i[3] === c ? u = i[4] : (u = t(l, c), i[3] = c, i[4] = u);
 	let d;
-	return o[5] !== s || o[6] !== r || o[7] !== u ? (d = /* @__PURE__ */ n(i, {
-		...s,
-		ref: r,
+	return i[5] !== a || i[6] !== n || i[7] !== u ? (d = /* @__PURE__ */ r(s, {
+		...a,
+		ref: n,
 		sx: u
-	}), o[5] = s, o[6] = r, o[7] = u, o[8] = d) : d = o[8], d;
+	}), i[5] = a, i[6] = n, i[7] = u, i[8] = d) : d = i[8], d;
+}), p = n(function(e, n) {
+	let i = o(9), s, c;
+	i[0] === e ? (s = i[1], c = i[2]) : ({sx: c, ...s} = e, i[0] = e, i[1] = s, i[2] = c);
+	let l;
+	i[3] === c ? l = i[4] : (l = t(u, c), i[3] = c, i[4] = l);
+	let d;
+	return i[5] !== s || i[6] !== n || i[7] !== l ? (d = /* @__PURE__ */ r(a, {
+		...s,
+		ref: n,
+		sx: l
+	}), i[5] = s, i[6] = n, i[7] = l, i[8] = d) : d = i[8], d;
 });
-export { f as FieldHelp, d as FieldLabel, u as FieldRoot };
+export { p as FieldHelp, f as FieldLabel, d as FieldRoot };
 
 //# sourceMappingURL=field-layout.js.map

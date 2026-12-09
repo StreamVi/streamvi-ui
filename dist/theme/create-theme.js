@@ -1,184 +1,172 @@
 import { mergeSvThemeOptions as e, svColorDefaults as t } from "./defaults.js";
-import { svTokens as n } from "./tokens.js";
-import { mergeSx as r } from "merge-sx";
-import { createTheme as i } from "@mui/material/styles";
+import { svPalette as n } from "./palette.js";
+import { svTokens as r } from "./tokens.js";
+import { createSvTypographyOptions as i } from "./typography.js";
+import { mergeSx as a } from "merge-sx";
+import { createTheme as o } from "@mui/material/styles";
 // src/theme/create-theme.ts
-function a(e, t, n) {
+function s(e, t, n) {
 	let r = Object.fromEntries(Object.entries(n).filter(([e, n]) => n !== t[e]));
 	return {
 		...t,
 		...e.applyStyles("dark", r)
 	};
 }
-function o(e) {
-	return {
-		"--SvSwitch-neutral": "#8e8e8e",
-		...e.applyStyles("dark", { "--SvSwitch-neutral": "#828282" })
-	};
-}
-function s(s = {}) {
-	let c = s.defaultColorScheme ?? s.palette?.mode ?? "light", l = (e) => {
-		if (!s.cssVariables && !s.colorSchemes || e === c && s.palette) return s.palette;
-		let t = s.colorSchemes?.[e];
-		return t && t !== !0 ? t.palette : void 0;
-	}, u = (e, t) => l(t)?.text?.secondary ? (e.vars ?? e).palette.text.secondary : t === "dark" ? "#828282" : "#8e8e8e", d = (e, t) => l(t)?.error ? (e.vars ?? e).palette.error.main : "#d64933", f = (e) => {
-		let t = n(e), r = (e.vars ?? e).palette, i = (n) => ({
-			"--SvButton-error": d(e, n),
-			"--SvButton-errorHover": l(n)?.error ? r.error.dark : "#de6d5c",
-			"--SvButton-success": l(n)?.success ? r.success.main : t.green,
-			"--SvButton-successHover": l(n)?.success ? r.success.dark : t.greenHover ?? "#1fbf4c",
-			"--SvButton-successContrast": l(n)?.success ? r.success.contrastText : "#fff"
-		});
-		return a(e, {
-			"--SvButton-primary": t.accent,
-			"--SvButton-primaryHover": t.accentHover,
-			"--SvButton-primaryContrast": "#fff",
-			"--SvButton-errorContrast": "#fff",
-			...i("light"),
-			"--SvButton-surface": s.sv?.surface ?? "rgba(20,20,20,0.06)",
-			"--SvButton-surfaceHover": s.sv?.surfaceHover ?? "rgba(20,20,20,0.1)",
-			"--SvButton-muted": "#8e8e8e"
-		}, {
-			...i("dark"),
-			"--SvButton-surface": s.sv?.surface ?? "rgba(247,247,247,0.06)",
-			"--SvButton-surfaceHover": s.sv?.surfaceHover ?? "rgba(247,247,247,0.1)",
-			"--SvButton-muted": "#828282"
-		});
-	}, p = (e) => ({
-		"--SvCheckbox-accent": n(e).accent,
-		"--SvCheckbox-stroke": s.sv?.stroke ?? "#ccc",
-		"--SvCheckbox-foreground": "#fff",
-		...e.applyStyles("dark", { "--SvCheckbox-stroke": s.sv?.stroke ?? "#333" })
-	}), m = (e) => ({
-		"--SvSlider-default-stroke": s.sv?.stroke ?? "#ccc",
-		...e.applyStyles("dark", { "--SvSlider-default-stroke": s.sv?.stroke ?? "#333" })
-	}), h = (e) => ({
-		"--SvRadio-accent": n(e).accent,
-		"--SvRadio-stroke": s.sv?.stroke ?? "#ccc",
-		"--SvRadio-foreground": "#fff",
-		...e.applyStyles("dark", { "--SvRadio-stroke": s.sv?.stroke ?? "#333" })
-	}), g = (e) => a(e, {
-		"--SvField-accent": n(e).accent,
-		"--SvField-stroke": s.sv?.stroke ?? "#ccc",
-		"--SvField-secondary": u(e, "light"),
-		"--SvField-error": d(e, "light")
-	}, {
-		"--SvField-error": d(e, "dark"),
-		"--SvField-stroke": s.sv?.stroke ?? "#333",
-		"--SvField-secondary": u(e, "dark")
-	}), _ = (e) => ({
-		"--SvChip-surface": s.sv?.surface ?? "rgba(20,20,20,0.06)",
-		"--SvChip-surface-hover": s.sv?.surfaceHover ?? "rgba(20,20,20,0.1)",
-		"--SvChip-icon-color": u(e, "light"),
-		...e.applyStyles("dark", {
-			"--SvChip-surface": s.sv?.surface ?? "rgba(247,247,247,0.06)",
-			"--SvChip-surface-hover": s.sv?.surfaceHover ?? "rgba(247,247,247,0.1)",
-			"--SvChip-icon-color": u(e, "dark")
-		})
-	}), v = (e) => a(e, {
-		"--SvTagInput-surface": s.sv?.surface ?? "rgba(20,20,20,0.06)",
-		"--SvTagInput-secondary": u(e, "light"),
-		"--SvTagInput-error": d(e, "light")
-	}, {
-		"--SvTagInput-surface": s.sv?.surface ?? "rgba(247,247,247,0.06)",
-		"--SvTagInput-secondary": u(e, "dark"),
-		"--SvTagInput-error": d(e, "dark")
-	}), y = (e) => ({
-		"--SvSelect-accent": n(e).accent,
-		"--SvSelect-stroke": s.sv?.stroke ?? "#ccc",
-		"--SvSelect-secondary": u(e, "light"),
-		"--SvSelect-error": (e.vars ?? e).palette.error.main,
-		...e.applyStyles("dark", {
-			"--SvSelect-stroke": s.sv?.stroke ?? "#333",
-			"--SvSelect-secondary": u(e, "dark")
-		})
-	}), b = (e) => {
+function c(c = {}) {
+	let l = c.defaultColorScheme ?? c.palette?.mode ?? "light", u = (e, t, n) => c.sv?.[t] === void 0 ? n : r(e)[t] ?? n, d = (e, t) => {
+		let n = (e.vars ?? e).palette, r = c.colorSchemes?.[t], i = (() => {
+			if (!c.cssVariables && !c.colorSchemes || t === l && c.palette) return c.palette?.success;
+			if (r && r !== !0) return r.palette?.success;
+		})();
+		return {
+			main: i ? n.success.main : u(e, "green", n.success.main),
+			hover: i ? n.success.dark : u(e, "greenHover", n.success.dark)
+		};
+	}, f = (e) => {
 		let t = (e.vars ?? e).palette;
 		return {
-			"--SvMenu-stroke": s.sv?.stroke ?? t.divider,
-			...e.applyStyles("dark", {
-				"--SvMenu-surface": l("dark")?.background?.paper ? t.background.paper : "rgba(34,34,34,0.48)",
-				"--SvMenu-hover": l("dark")?.action?.hover ? t.action.hover : "rgba(43,43,43,0.64)",
-				"--SvMenu-stroke": s.sv?.stroke ?? (l("dark")?.divider ? t.divider : "#333"),
-				"--SvMenu-secondary": u(e, "dark"),
-				"--SvMenu-danger": d(e, "dark")
-			})
+			"--SvButton-primary": u(e, "accent", t.primary.main),
+			"--SvButton-primaryHover": u(e, "accentHover", t.primary.light),
+			"--SvButton-primaryContrast": t.primary.contrastText,
+			"--SvButton-error": t.error.main,
+			"--SvButton-errorHover": t.error.dark,
+			"--SvButton-errorContrast": t.error.contrastText,
+			...s(e, {
+				"--SvButton-success": d(e, "light").main,
+				"--SvButton-successHover": d(e, "light").hover
+			}, {
+				"--SvButton-success": d(e, "dark").main,
+				"--SvButton-successHover": d(e, "dark").hover
+			}),
+			"--SvButton-successContrast": t.success.contrastText,
+			"--SvButton-surface": u(e, "surface", t.action.hover),
+			"--SvButton-surfaceHover": u(e, "surfaceHover", t.action.selected),
+			"--SvButton-muted": t.text.secondary
 		};
-	}, x = {
-		...t(c),
-		typography: {
-			fontFamily: "Inter, sans-serif",
-			button: {
-				textTransform: "none",
-				fontWeight: 500
-			}
-		},
+	}, p = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvCheckbox-accent": u(e, "accent", t.primary.main),
+			"--SvCheckbox-stroke": u(e, "stroke", t.divider),
+			"--SvCheckbox-foreground": t.common.white
+		};
+	}, m = (e) => ({
+		"--SvSwitch-neutral": (e.vars ?? e).palette.text.secondary,
+		...s(e, { "--SvSwitch-green": d(e, "light").main }, { "--SvSwitch-green": d(e, "dark").main })
+	}), h = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvSlider-accent": u(e, "accent", t.primary.main),
+			"--SvSlider-default-stroke": u(e, "stroke", t.divider)
+		};
+	}, g = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvRadio-accent": u(e, "accent", t.primary.main),
+			"--SvRadio-stroke": u(e, "stroke", t.divider),
+			"--SvRadio-foreground": t.common.white
+		};
+	}, _ = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvField-accent": u(e, "accent", t.primary.main),
+			"--SvField-stroke": u(e, "stroke", t.divider),
+			"--SvField-secondary": t.text.secondary,
+			"--SvField-error": t.error.main
+		};
+	}, v = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvChip-surface": u(e, "surface", t.action.hover),
+			"--SvChip-surface-hover": u(e, "surfaceHover", t.action.selected),
+			"--SvChip-icon-color": t.text.secondary
+		};
+	}, y = (e) => {
+		let t = (e.vars ?? e).palette;
+		return {
+			"--SvTagInput-surface": u(e, "surface", t.action.hover),
+			"--SvTagInput-secondary": t.text.secondary,
+			"--SvTagInput-error": t.error.main
+		};
+	}, b = (e) => _(e), x = (e) => {
+		let t = n(e);
+		return {
+			"--SvMenu-surface": t.figma?.alphaBackblur ?? t.background.paper,
+			"--SvMenu-hover": t.figma?.alphaBackblurHover ?? t.action.hover,
+			"--SvMenu-stroke": u(e, "stroke", t.divider),
+			"--SvMenu-secondary": t.text.secondary,
+			"--SvMenu-danger": t.error.main,
+			"--SvMenu-focus": u(e, "focus", t.primary.main)
+		};
+	}, S = {
+		...t(l),
 		shape: { borderRadius: 8 },
 		components: {
-			SvChip: { defaultProps: { sx: _ } },
-			SvMenu: { defaultProps: { sx: b } },
-			SvTagInput: { defaultProps: { sx: v } },
-			SvSelect: { defaultProps: { sx: y } },
-			SvField: { defaultProps: { sx: g } },
+			SvChip: { defaultProps: { sx: v } },
+			SvMenu: { defaultProps: { sx: x } },
+			SvTagInput: { defaultProps: { sx: y } },
+			SvSelect: { defaultProps: { sx: b } },
+			SvField: { defaultProps: { sx: _ } },
 			SvIconButton: { defaultProps: { sx: f } },
 			SvCheckbox: { defaultProps: { sx: p } },
-			SvRadio: { defaultProps: { sx: h } },
-			SvSlider: { defaultProps: { sx: m } },
-			SvSwitch: { defaultProps: { sx: o } },
+			SvRadio: { defaultProps: { sx: g } },
+			SvSlider: { defaultProps: { sx: h } },
+			SvSwitch: { defaultProps: { sx: m } },
 			SvButton: { defaultProps: { sx: f } }
 		}
 	};
-	return i(e(x, {
-		...s,
+	return o(e(S, {
+		...c,
+		typography: (e) => i(c.typography, e),
 		components: {
-			...s.components,
+			...c.components,
 			SvChip: { defaultProps: {
-				...s.components?.SvChip?.defaultProps,
-				sx: r(_, s.components?.SvChip?.defaultProps?.sx)
+				...c.components?.SvChip?.defaultProps,
+				sx: a(v, c.components?.SvChip?.defaultProps?.sx)
 			} },
 			SvMenu: { defaultProps: {
-				...s.components?.SvMenu?.defaultProps,
-				sx: r(b, s.components?.SvMenu?.defaultProps?.sx)
+				...c.components?.SvMenu?.defaultProps,
+				sx: a(x, c.components?.SvMenu?.defaultProps?.sx)
 			} },
 			SvTagInput: { defaultProps: {
-				...s.components?.SvTagInput?.defaultProps,
-				sx: r(v, s.components?.SvTagInput?.defaultProps?.sx)
+				...c.components?.SvTagInput?.defaultProps,
+				sx: a(y, c.components?.SvTagInput?.defaultProps?.sx)
 			} },
 			SvSelect: { defaultProps: {
-				...s.components?.SvSelect?.defaultProps,
-				sx: r(y, s.components?.SvSelect?.defaultProps?.sx)
+				...c.components?.SvSelect?.defaultProps,
+				sx: a(b, c.components?.SvSelect?.defaultProps?.sx)
 			} },
 			SvField: { defaultProps: {
-				...s.components?.SvField?.defaultProps,
-				sx: r(g, s.components?.SvField?.defaultProps?.sx)
+				...c.components?.SvField?.defaultProps,
+				sx: a(_, c.components?.SvField?.defaultProps?.sx)
 			} },
 			SvIconButton: { defaultProps: {
-				...s.components?.SvIconButton?.defaultProps,
-				sx: r(f, s.components?.SvIconButton?.defaultProps?.sx)
+				...c.components?.SvIconButton?.defaultProps,
+				sx: a(f, c.components?.SvIconButton?.defaultProps?.sx)
 			} },
 			SvButton: { defaultProps: {
-				...s.components?.SvButton?.defaultProps,
-				sx: r(x.components?.SvButton?.defaultProps?.sx, s.components?.SvButton?.defaultProps?.sx)
+				...c.components?.SvButton?.defaultProps,
+				sx: a(S.components?.SvButton?.defaultProps?.sx, c.components?.SvButton?.defaultProps?.sx)
 			} },
 			SvSwitch: { defaultProps: {
-				...s.components?.SvSwitch?.defaultProps,
-				sx: r(o, s.components?.SvSwitch?.defaultProps?.sx)
+				...c.components?.SvSwitch?.defaultProps,
+				sx: a(m, c.components?.SvSwitch?.defaultProps?.sx)
 			} },
 			SvSlider: { defaultProps: {
-				...s.components?.SvSlider?.defaultProps,
-				sx: r(m, s.components?.SvSlider?.defaultProps?.sx)
+				...c.components?.SvSlider?.defaultProps,
+				sx: a(h, c.components?.SvSlider?.defaultProps?.sx)
 			} },
 			SvRadio: { defaultProps: {
-				...s.components?.SvRadio?.defaultProps,
-				sx: r(h, s.components?.SvRadio?.defaultProps?.sx)
+				...c.components?.SvRadio?.defaultProps,
+				sx: a(g, c.components?.SvRadio?.defaultProps?.sx)
 			} },
 			SvCheckbox: { defaultProps: {
-				...s.components?.SvCheckbox?.defaultProps,
-				sx: r(p, s.components?.SvCheckbox?.defaultProps?.sx)
+				...c.components?.SvCheckbox?.defaultProps,
+				sx: a(p, c.components?.SvCheckbox?.defaultProps?.sx)
 			} }
 		}
 	}));
 }
-export { s as createSvTheme };
+export { c as createSvTheme };
 
 //# sourceMappingURL=create-theme.js.map

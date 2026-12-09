@@ -1,170 +1,170 @@
-import { SvField as e, resolveFieldSlot as t } from "../sv-field/sv-field.js";
-import { SvIconButton as n } from "../sv-icon-button/sv-icon-button.js";
-import { clampNumber as r, parseNumber as i, stepNumber as a } from "./number.js";
-import { useDefaultProps as o } from "@mui/material/DefaultPropsProvider";
-import s from "clsx";
-import { mergeSx as c } from "merge-sx";
-import { forwardRef as l, useEffect as ee, useState as u } from "react";
-import { jsx as d } from "react/jsx-runtime";
-import f from "@mui/icons-material/RemoveRounded";
-import { useForkRef as p } from "@mui/material/utils";
-import m from "@mui/material/InputAdornment";
-import te from "@mui/icons-material/AddRounded";
+import e from "../shared/icons/add.js";
+import t from "../shared/icons/remove.js";
+import { SvField as n, resolveFieldSlot as r } from "../sv-field/sv-field.js";
+import { SvIconButton as i } from "../sv-icon-button/sv-icon-button.js";
+import { clampNumber as a, parseNumber as o, stepNumber as ee } from "./number.js";
+import { useDefaultProps as s } from "@mui/material/DefaultPropsProvider";
+import c from "clsx";
+import { mergeSx as l } from "merge-sx";
+import { forwardRef as u, useEffect as d, useState as f } from "react";
+import { jsx as p } from "react/jsx-runtime";
+import { useForkRef as m } from "@mui/material/utils";
+import h from "@mui/material/InputAdornment";
 // src/components/sv-number-field/sv-number-field.tsx
-var h = l(function(l, h) {
-	let ne = o({
+var g = u(function(u, g) {
+	let _ = s({
 		props: {},
 		name: "SvNumberField"
-	}), re = o({
-		props: l,
+	}), v = s({
+		props: u,
 		name: "SvNumberField"
-	}), g = o({
-		props: re,
+	}), y = s({
+		props: v,
 		name: "SvField"
-	}), { value: _, defaultValue: v = null, onChange: y, min: b, max: x, step: S = 1, disabled: C = !1, readOnly: w = !1, onBlur: ie, onKeyDown: ae, inputRef: T, className: E, slots: D = {}, slotProps: O = {}, ...k } = o({
-		props: g,
+	}), { value: b, defaultValue: x = null, onChange: S, min: C, max: w, step: T = 1, disabled: E = !1, readOnly: D = !1, onBlur: te, onKeyDown: ne, inputRef: re, className: ie, slots: O = {}, slotProps: k = {}, ...A } = s({
+		props: y,
 		name: "MuiTextField"
-	}), [A, j] = u(() => r(v, b, x)), M = _ === void 0 ? A : _, [N, P] = u(null);
-	N && !Object.is(N.base, M) && P(null);
-	let F = N && Object.is(N.base, M) ? N.text : String(M ?? ""), I = {
-		...k,
-		value: M,
-		disabled: C,
-		readOnly: w,
-		min: b,
-		max: x,
-		step: S,
-		error: k.error ?? !1,
-		required: k.required ?? !1,
-		fullWidth: k.fullWidth ?? !1,
+	}), [j, M] = f(() => a(x, C, w)), N = b === void 0 ? j : b, [P, F] = f(null);
+	P && !Object.is(P.base, N) && F(null);
+	let I = P && Object.is(P.base, N) ? P.text : String(N ?? ""), L = {
+		...A,
+		value: N,
+		disabled: E,
+		readOnly: D,
+		min: C,
+		max: w,
+		step: T,
+		error: A.error ?? !1,
+		required: A.required ?? !1,
+		fullWidth: A.fullWidth ?? !1,
 		multiline: !1,
 		variant: "outlined"
-	}, L = t(O.root, I), R = t(O.input, I), oe = t(O.htmlInput, I), z = {
-		...R?.inputProps,
-		...oe,
-		...R?.slotProps?.input
+	}, R = r(k.root, L), z = r(k.input, L), ae = r(k.htmlInput, L), B = {
+		...z?.inputProps,
+		...ae,
+		...z?.slotProps?.input
 	};
-	delete z.value, delete z.defaultValue;
-	let B = !!(C || L?.disabled || R?.disabled || z.disabled), V = !!(w || R?.readOnly || z.readOnly), H = B || V, U = {
-		...I,
-		disabled: B,
-		readOnly: V
-	}, W = t(O.increment, U), G = t(O.decrement, U), K = i(F), q = K === void 0 ? M : K, J = (e) => {
-		let t = e === 1 ? W : G;
-		return !!(H || q !== null && (e === 1 ? x !== void 0 && q >= x : b !== void 0 && q <= b) || t?.disabled || t?.loading);
-	}, Y = (e, t = i(F)) => {
-		if (H || e.defaultPrevented || (P(null), t === void 0)) return;
-		let n = r(t, b, x);
-		Object.is(n, M) || (_ === void 0 && j(n), y?.(e, n));
-	}, X = (e, t) => {
-		J(t) || Y(e, a(q, t, S, b, x));
-	}, [Z, se] = u(null), Q = p(T, R?.inputRef, se);
-	ee(() => {
-		let e = Z?.form;
+	delete B.value, delete B.defaultValue;
+	let V = !!(E || R?.disabled || z?.disabled || B.disabled), H = !!(D || z?.readOnly || B.readOnly), U = V || H, W = {
+		...L,
+		disabled: V,
+		readOnly: H
+	}, G = r(k.increment, W), K = r(k.decrement, W), q = o(I), J = q === void 0 ? N : q, Y = (e) => {
+		let t = e === 1 ? G : K;
+		return !!(U || J !== null && (e === 1 ? w !== void 0 && J >= w : C !== void 0 && J <= C) || t?.disabled || t?.loading);
+	}, X = (e, t = o(I)) => {
+		if (U || e.defaultPrevented || (F(null), t === void 0)) return;
+		let n = a(t, C, w);
+		Object.is(n, N) || (b === void 0 && M(n), S?.(e, n));
+	}, Z = (e, t) => {
+		Y(t) || X(e, ee(J, t, T, C, w));
+	}, [Q, oe] = f(null), se = m(re, z?.inputRef, oe);
+	d(() => {
+		let e = Q?.form;
 		if (!e) return;
 		let t = (e) => {
 			queueMicrotask(() => {
-				e.defaultPrevented || (P(null), _ === void 0 && j(r(v, b, x)));
+				e.defaultPrevented || (F(null), b === void 0 && M(a(x, C, w)));
 			});
 		};
 		return e.addEventListener("reset", t), () => e.removeEventListener("reset", t);
 	}, [
-		Z,
-		_,
-		v,
+		Q,
 		b,
-		x
+		x,
+		C,
+		w
 	]);
 	let ce = (e) => {
-		(L?.onKeyDown ?? ae)?.(e), e.defaultPrevented || H || e.nativeEvent.isComposing || e.target !== Z || (e.key === "Enter" ? (Y(e), e.preventDefault()) : e.key === "ArrowUp" || e.key === "ArrowDown" ? (X(e, e.key === "ArrowUp" ? 1 : -1), e.preventDefault()) : e.key === "Escape" && P(null));
-	}, $ = (e) => {
-		let t = e === 1 ? W : G, r = (e === 1 ? D.increment : D.decrement) ?? n;
-		return /* @__PURE__ */ d(r, {
+		(R?.onKeyDown ?? ne)?.(e), e.defaultPrevented || U || e.nativeEvent.isComposing || e.target !== Q || (e.key === "Enter" ? (X(e), e.preventDefault()) : e.key === "ArrowUp" || e.key === "ArrowDown" ? (Z(e, e.key === "ArrowUp" ? 1 : -1), e.preventDefault()) : e.key === "Escape" && F(null));
+	}, $ = (n) => {
+		let r = n === 1 ? G : K, a = (n === 1 ? O.increment : O.decrement) ?? i;
+		return /* @__PURE__ */ p(a, {
 			size: "small",
-			"aria-label": e === 1 ? "Increase value" : "Decrease value",
-			...t,
+			"aria-label": n === 1 ? "Increase value" : "Decrease value",
+			...r,
 			type: "button",
-			disabled: J(e),
-			className: s(e === 1 ? "SvNumberField-increment" : "SvNumberField-decrement", t?.className),
-			sx: c((e) => ({ color: `var(--SvField-secondary, ${(e.vars ?? e).palette.text.secondary})` }), t?.sx),
+			disabled: Y(n),
+			className: c(n === 1 ? "SvNumberField-increment" : "SvNumberField-decrement", r?.className),
+			sx: l((e) => ({ color: `var(--SvField-secondary, ${(e.vars ?? e).palette.text.secondary})` }), r?.sx),
 			onMouseDown: (e) => {
-				t?.onMouseDown?.(e), e.preventDefault();
+				r?.onMouseDown?.(e), e.preventDefault();
 			},
-			onClick: (n) => {
-				J(e) || (t?.onClick?.(n), n.defaultPrevented || X(n, e));
+			onClick: (e) => {
+				Y(n) || (r?.onClick?.(e), e.defaultPrevented || Z(e, n));
 			},
-			children: t?.children ?? d(e === 1 ? te : f, {})
+			children: r?.children ?? p(n === 1 ? e : t, {})
 		});
-	}, { increment: le, decrement: ue, ...de } = D, { increment: fe, decrement: pe, ...me } = O;
-	return /* @__PURE__ */ d(e, {
-		...k,
-		sx: c(ne.sx, k.sx),
-		ref: h,
-		className: s("SvNumberField-root", E),
-		disabled: B,
-		value: F,
+	}, { increment: le, decrement: ue, ...de } = O, { increment: fe, decrement: pe, ...me } = k;
+	return /* @__PURE__ */ p(n, {
+		...A,
+		sx: l(_.sx, A.sx),
+		ref: g,
+		className: c("SvNumberField-root", ie),
+		disabled: V,
+		value: I,
 		type: "text",
 		slots: de,
 		slotProps: {
 			...me,
 			root: {
-				...L,
+				...R,
 				onKeyDown: ce
 			},
 			input: {
-				...R,
+				...z,
 				inputProps: void 0,
 				slotProps: {
-					...R?.slotProps,
+					...z?.slotProps,
 					input: void 0
 				},
-				inputRef: Q,
-				value: F,
+				inputRef: se,
+				value: I,
 				defaultValue: void 0,
 				type: "text",
 				multiline: !1,
-				disabled: B,
-				readOnly: V,
-				sx: c({ gap: "10px" }, R?.sx),
-				startAdornment: /* @__PURE__ */ d(m, {
+				disabled: V,
+				readOnly: H,
+				sx: l({ gap: "10px" }, z?.sx),
+				startAdornment: /* @__PURE__ */ p(h, {
 					position: "start",
 					children: $(-1)
 				}),
-				endAdornment: /* @__PURE__ */ d(m, {
+				endAdornment: /* @__PURE__ */ p(h, {
 					position: "end",
 					children: $(1)
 				}),
 				onChange: (e) => {
-					R?.onChange?.(e), !H && !e.defaultPrevented && P({
-						base: M,
+					z?.onChange?.(e), !U && !e.defaultPrevented && F({
+						base: N,
 						text: e.target.value
 					});
 				},
 				onBlur: (e) => {
-					(R?.onBlur ?? ie)?.(e);
+					(z?.onBlur ?? te)?.(e);
 				}
 			},
 			htmlInput: {
-				...z,
+				...B,
 				onBlur: (e) => {
-					z.onBlur?.(e), Y(e);
+					B.onBlur?.(e), X(e);
 				},
 				type: "text",
-				disabled: B,
-				readOnly: V,
+				disabled: V,
+				readOnly: H,
 				role: "spinbutton",
 				inputMode: "decimal",
-				"aria-valuemin": b,
-				"aria-valuemax": x,
-				"aria-valuenow": K ?? void 0,
+				"aria-valuemin": C,
+				"aria-valuemax": w,
+				"aria-valuenow": q ?? void 0,
 				style: {
 					textAlign: "center",
-					...z.style
+					...B.style
 				}
 			}
 		}
 	});
 });
-export { h as SvNumberField };
+export { g as SvNumberField };
 
 //# sourceMappingURL=sv-number-field.js.map

@@ -1,49 +1,57 @@
 import { svTokens as e } from "../../theme/tokens.js";
-import { buttonColors as t, buttonFocus as n, buttonReducedMotion as r, buttonSize as i } from "../shared/button-shared.js";
-import { buttonBaseClasses as a } from "@mui/material/ButtonBase";
-import { iconButtonClasses as o } from "@mui/material/IconButton";
+import { aiButtonReducedMotion as t, aiButtonStyles as n } from "../shared/ai-button-shared.js";
+import { buttonColors as r, buttonFocus as i, buttonReducedMotion as a, buttonSize as o } from "../shared/button-shared.js";
+import { buttonBaseClasses as s } from "@mui/material/ButtonBase";
+import { iconButtonClasses as c } from "@mui/material/IconButton";
 // src/components/sv-icon-button/sv-icon-button.styles.ts
-function s(s, c) {
-	let { appearance: l, color: u = "default", size: d, loading: f } = c, p = (s.vars ?? s).palette, m = e(s), h = t(s, u), g = l === "webinar", _ = g && u === "default", v = `${i(d)}px`, y = g ? "20px" : "16px", b = h.main;
-	_ ? b = "#fff" : u === "default" ? b = p.text.secondary : g && (b = h.contrast);
-	let x = "transparent", S = `var(--SvButton-surfaceHover, ${m.surfaceHover})`;
-	return _ ? (x = "rgba(0,0,0,0.5)", S = "rgba(0,0,0,0.6)") : g && (x = u === "inherit" ? p.action.hover : h.main, S = u === "inherit" ? p.action.selected : h.hover), {
-		width: v,
-		height: v,
+function l(l, u) {
+	let { appearance: d, color: f = "default", size: p, loading: m } = u, h = (l.vars ?? l).palette, g = e(l), _ = r(l, f), v = d === "webinar", y = v && f === "default", b = `${o(p)}px`, x = v ? "20px" : "16px", S = _.main;
+	y ? S = "#fff" : f === "default" ? S = h.text.secondary : v && (S = _.contrast);
+	let C = "transparent", w = `var(--SvButton-surfaceHover, ${g.surfaceHover})`;
+	return y ? (C = "rgba(0,0,0,0.5)", w = "rgba(0,0,0,0.6)") : v && (C = f === "inherit" ? h.action.hover : _.main, w = f === "inherit" ? h.action.selected : _.hover), {
+		width: b,
+		height: b,
 		padding: "6px",
 		boxSizing: "border-box",
 		borderRadius: "999px",
-		border: _ ? "1px solid currentColor" : 0,
+		border: y ? "1px solid currentColor" : 0,
 		overflow: "hidden",
 		flexShrink: 0,
-		color: b,
-		background: x,
+		color: S,
+		background: C,
 		"&:hover": {
-			background: S,
-			color: b
+			background: w,
+			color: S
 		},
-		[`&.${a.focusVisible}`]: n(s),
-		[`&.${o.disabled}`]: {
-			background: x,
-			color: _ && !f ? "var(--SvButton-muted, #828282)" : b,
-			opacity: f || _ ? 1 : .5
+		[`&.${s.focusVisible}`]: i(l),
+		[`&.${c.disabled}`]: {
+			background: C,
+			color: y && !m ? "var(--SvButton-muted, #828282)" : S,
+			opacity: m || y ? 1 : .5
 		},
-		[`&.${o.loading}`]: { color: b },
-		[`& .${o.loadingIndicator}`]: { color: "inherit" },
+		[`&.${c.loading}`]: { color: S },
+		[`& .${c.loadingIndicator}`]: { color: "inherit" },
 		"& .SvIconButton-icon": {
 			display: "inline-flex",
 			alignItems: "center",
 			justifyContent: "center",
-			visibility: f ? "hidden" : "visible",
+			visibility: m ? "hidden" : "inherit",
 			"& > svg": {
-				fontSize: y,
-				width: y,
-				height: y
+				fontSize: x,
+				width: x,
+				height: x
 			}
 		},
-		"@media (prefers-reduced-motion: reduce)": r
+		...d === "ai" ? n(l, {
+			circular: !0,
+			loading: !!m
+		}) : {},
+		"@media (prefers-reduced-motion: reduce)": {
+			...a,
+			...d === "ai" ? t : {}
+		}
 	};
 }
-export { s as iconButtonStyles };
+export { l as iconButtonStyles };
 
 //# sourceMappingURL=sv-icon-button.styles.js.map

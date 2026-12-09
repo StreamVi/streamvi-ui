@@ -1,23 +1,26 @@
-import { svTokens as e } from "../../theme/tokens.js";
-import { listItemIconClasses as t } from "@mui/material/ListItemIcon";
-import { listItemTextClasses as n } from "@mui/material/ListItemText";
-import { menuItemClasses as r } from "@mui/material/MenuItem";
-import { avatarClasses as i } from "@mui/material/Avatar";
-import { dividerClasses as a } from "@mui/material/Divider";
-import { svgIconClasses as o } from "@mui/material/SvgIcon";
+import { svPalette as e } from "../../theme/palette.js";
+import { svTokens as t } from "../../theme/tokens.js";
+import { svTypography as n } from "../../theme/typography.js";
+import { listItemIconClasses as r } from "@mui/material/ListItemIcon";
+import { listItemTextClasses as i } from "@mui/material/ListItemText";
+import { menuItemClasses as a } from "@mui/material/MenuItem";
+import { avatarClasses as o } from "@mui/material/Avatar";
+import { dividerClasses as s } from "@mui/material/Divider";
+import { svgIconClasses as c } from "@mui/material/SvgIcon";
 // src/components/sv-menu/sv-menu.styles.ts
-function s(t) {
-	let n = (t.vars ?? t).palette;
+function l(n) {
+	let r = e(n);
 	return {
-		"--SvMenu-surface": n.background.paper,
-		"--SvMenu-hover": n.action.hover,
-		"--SvMenu-stroke": n.divider,
-		"--SvMenu-secondary": n.text.secondary,
-		"--SvMenu-danger": n.error.main,
-		"--SvMenu-focus": e(t).focus
+		"--SvMenu-surface": r.figma?.alphaBackblur ?? r.background.paper,
+		"--SvMenu-hover": r.figma?.alphaBackblurHover ?? r.action.hover,
+		"--SvMenu-stroke": r.divider,
+		"--SvMenu-secondary": r.text.secondary,
+		"--SvMenu-icon": r.figma?.iconPrimary ?? r.action.active,
+		"--SvMenu-danger": r.error.main,
+		"--SvMenu-focus": t(n).focus
 	};
 }
-var c = {
+var u = {
 	width: "max-content",
 	borderRadius: "8px",
 	border: "1px solid var(--SvMenu-stroke)",
@@ -26,89 +29,116 @@ var c = {
 	backgroundImage: "none",
 	backdropFilter: "blur(24px)",
 	boxShadow: "0 8px 24px #2f2b431a"
-}, l = {
+}, d = {
 	padding: 0,
-	[`& .${a.root}`]: {
+	[`& .${s.root}`]: {
 		margin: 0,
 		borderColor: "var(--SvMenu-stroke)",
 		borderBottomWidth: "0.5px"
 	}
-}, u = {
+}, f = (e) => ({
 	minHeight: "44px",
 	padding: "10px 16px",
 	gap: "8px",
-	fontSize: "13px",
-	lineHeight: "24px",
-	fontWeight: 400,
-	letterSpacing: "-0.0025em",
+	...n(e, "svBody1"),
 	overflow: "hidden",
-	[`&.${r.selected}`]: { backgroundColor: "transparent" },
-	[`&:hover, &.${r.selected}:hover`]: {
+	[`&.${a.selected}`]: { backgroundColor: "transparent" },
+	[`&:hover, &.${a.selected}:hover`]: {
 		backgroundColor: "var(--SvMenu-hover)",
 		"@media (hover: none)": { backgroundColor: "transparent" }
 	},
-	[`&.${r.focusVisible}`]: {
+	[`&.${a.focusVisible}`]: {
 		backgroundColor: "var(--SvMenu-hover)",
 		outline: "2px solid var(--SvMenu-focus)",
 		outlineOffset: "-2px"
 	},
-	[`&.${r.dense}`]: {
+	[`&.${a.dense}`]: {
 		minHeight: "32px",
 		paddingBlock: "4px"
 	},
-	[`&:not(.${r.gutters})`]: { paddingInline: 0 },
-	[`&:has(.${n.multiline})`]: { paddingBlock: "8px" },
-	[`& .${t.root}`]: {
+	[`&:not(.${a.gutters})`]: { paddingInline: 0 },
+	[`&:has(.${i.multiline})`]: { paddingBlock: "8px" },
+	"&.SvMenu-choice": {
+		minHeight: "44px",
+		paddingBlock: "8px"
+	},
+	"&.SvMenu-avatarItem": {
+		minHeight: "44px",
+		paddingBlock: "4px"
+	},
+	"& .SvMenu-leadingIcon, & .SvMenu-leadingIcon img": {
+		width: "16px",
+		height: "16px"
+	},
+	"& .SvMenu-leadingIcon": { color: "var(--SvMenu-icon)" },
+	[`& .${r.root}`]: {
 		minWidth: 0,
 		flexShrink: 0,
 		color: "var(--SvMenu-secondary)"
 	},
-	[`& .${o.root}`]: {
+	[`& .${c.root}`]: {
 		width: "16px",
 		height: "16px",
 		fontSize: "16px"
 	},
-	[`& .${i.root}`]: {
+	[`& .${o.root}`]: {
 		width: "28px",
 		height: "28px",
-		fontSize: "13px"
+		...n(e, "svBody1")
 	},
-	[`& .${n.root}`]: {
+	[`& .${i.root}`]: {
 		minWidth: 0,
 		margin: 0
 	},
-	[`& .${n.primary}`]: {
+	[`& .${i.primary}`]: {
 		font: "inherit",
 		letterSpacing: "inherit",
 		overflow: "hidden",
 		textOverflow: "ellipsis"
 	},
-	[`& .${n.multiline} .${n.primary}`]: { height: "20px" },
-	[`& .${n.secondary}`]: {
-		fontSize: "12px",
-		lineHeight: "16px",
-		letterSpacing: 0,
+	[`& .${i.multiline} .${i.primary}`]: { height: "20px" },
+	[`& .${i.secondary}`]: {
+		...n(e, "svBody2"),
 		color: "var(--SvMenu-secondary)",
 		display: "flex",
 		alignItems: "center",
 		gap: "4px"
 	}
-}, d = {
+}), p = (e) => ({
 	flexShrink: 0,
 	padding: "8px 16px",
 	minHeight: "40px",
-	fontSize: "13px",
-	lineHeight: "24px",
-	fontWeight: 500,
-	letterSpacing: "-0.0025em",
+	...n(e, "svBody1Medium"),
 	color: "inherit",
 	backgroundColor: "transparent",
 	borderBottom: "0.5px solid var(--SvMenu-stroke)"
-}, f = {
+}), m = {
 	margin: 0,
 	padding: 0,
 	listStyle: "none"
+}, h = {
+	position: "relative",
+	width: "28px",
+	height: "28px",
+	flexShrink: 0,
+	display: "inline-flex"
 };
-export { f as menuGroupStyles, d as menuHeaderStyles, u as menuItemStyles, l as menuListStyles, c as menuPaperStyles, s as menuRootStyles };
+function g(t) {
+	let r = e(t);
+	return {
+		position: "absolute",
+		top: "16px",
+		left: "50%",
+		transform: "translateX(-50%)",
+		height: "16px",
+		paddingInline: "2px",
+		borderRadius: "4px",
+		backgroundColor: r.primary.main,
+		color: r.figma?.white ?? r.common.white,
+		...n(t, "svBody2Medium"),
+		whiteSpace: "nowrap"
+	};
+}
+export { h as menuAvatarStyles, m as menuGroupStyles, p as menuHeaderStyles, f as menuItemStyles, d as menuListStyles, g as menuLiveStyles, u as menuPaperStyles, l as menuRootStyles };
 
 //# sourceMappingURL=sv-menu.styles.js.map

@@ -1,13 +1,14 @@
 import { svTokens as e } from "../../theme/tokens.js";
-import { useDefaultProps as t } from "@mui/material/DefaultPropsProvider";
-import n from "clsx";
-import { mergeSx as r } from "merge-sx";
-import { forwardRef as i } from "react";
-import { jsx as a } from "react/jsx-runtime";
-import { mergeSlotProps as o } from "@mui/material/utils";
-import s, { sliderClasses as c } from "@mui/material/Slider";
+import { svTypography as t } from "../../theme/typography.js";
+import { useDefaultProps as n } from "@mui/material/DefaultPropsProvider";
+import r from "clsx";
+import { mergeSx as i } from "merge-sx";
+import { forwardRef as a } from "react";
+import { jsx as o } from "react/jsx-runtime";
+import { mergeSlotProps as s } from "@mui/material/utils";
+import c, { sliderClasses as l } from "@mui/material/Slider";
 // src/components/sv-slider/sv-slider.tsx
-function l(t) {
+function u(t) {
 	return {
 		width: "var(--SvSlider-thumb-size)",
 		height: "var(--SvSlider-thumb-size)",
@@ -16,77 +17,74 @@ function l(t) {
 			boxShadow: "0 0 0 7px color-mix(in srgb, currentColor 24%, transparent)",
 			"@media (hover: none)": { boxShadow: "none" }
 		},
-		[`&.${c.focusVisible}`]: {
+		[`&.${l.focusVisible}`]: {
 			boxShadow: "none",
 			outline: `2px solid ${e(t).focus}`,
 			outlineOffset: 3,
 			"@media (forced-colors: active)": { outlineColor: "Highlight" }
 		},
-		[`&.${c.active}`]: { boxShadow: "0 0 0 14px color-mix(in srgb, currentColor 16%, transparent)" },
-		[`&.${c.disabled}`]: { boxShadow: "none" }
+		[`&.${l.active}`]: { boxShadow: "0 0 0 14px color-mix(in srgb, currentColor 16%, transparent)" },
+		[`&.${l.disabled}`]: { boxShadow: "none" }
 	};
 }
-var u = {
+var d = {
 	backgroundColor: "var(--SvSlider-rail)",
 	opacity: 1,
-	[`.${c.disabled} &`]: {
+	[`.${l.disabled} &`]: {
 		backgroundColor: "currentColor",
 		opacity: .38
 	}
-}, d = {
+}, f = {
 	backgroundColor: "var(--SvSlider-track)",
 	boxSizing: "border-box",
 	"@media (forced-colors: none)": { border: "none" }
-}, f = i(function(i, f) {
-	let p = t({
+}, p = a(function(a, p) {
+	let m = n({
 		props: {},
 		name: "MuiSlider"
-	}), m = t({
+	}), h = n({
 		props: {},
 		name: "SvSlider"
-	}), h = t({
-		props: i,
+	}), g = n({
+		props: a,
 		name: "SvSlider"
-	}), { className: g, sx: _, slotProps: v, orientation: y = "horizontal", size: b = "medium", color: x = "primary", track: S = "normal", ...C } = t({
-		props: h,
+	}), { className: _, sx: v, slotProps: y, orientation: b, size: x, color: S = "primary", track: C = "normal", ...w } = n({
+		props: g,
 		name: "MuiSlider"
-	}), w = (t) => ({
+	}), T = (t) => ({
 		"--SvSlider-accent": e(t).accent,
 		"--SvSlider-stroke": `var(--SvSlider-default-stroke, ${e(t).stroke})`,
-		"--SvSlider-thumb-size": b === "small" ? "12px" : "18px",
-		"--SvSlider-rail": S === "inverted" ? "currentColor" : "var(--SvSlider-stroke)",
-		"--SvSlider-track": S === "inverted" ? "var(--SvSlider-stroke)" : "currentColor",
-		...x === "primary" && { color: "var(--SvSlider-accent)" },
+		"--SvSlider-thumb-size": "18px",
+		"--SvSlider-rail": C === "inverted" ? "currentColor" : "var(--SvSlider-stroke)",
+		"--SvSlider-track": C === "inverted" ? "var(--SvSlider-stroke)" : "currentColor",
+		...S === "primary" && { color: "var(--SvSlider-accent)" },
 		minWidth: 0,
 		borderRadius: 0,
-		...y === "vertical" ? {
-			width: b === "small" ? "2px" : "3px",
-			height: "100%"
-		} : { height: b === "small" ? "2px" : "3px" },
-		[`&.${c.disabled}`]: { "--SvSlider-track": "currentColor" },
-		"@media (prefers-reduced-motion: reduce)": { [`&, & .${c.thumb}, & .${c.track}, & .${c.valueLabel}, & *::before, & *::after`]: { transition: "none" } }
-	}), T = (e) => o(i.slotProps?.[e], o(m.slotProps?.[e], p.slotProps?.[e] ?? {})), E = r(w, p.sx, m.sx, i.sx);
-	return /* @__PURE__ */ a(s, {
-		...C,
-		ref: f,
-		orientation: y,
-		size: b,
-		color: x,
-		track: S,
-		className: n("SvSlider-root", g),
-		sx: E,
+		height: "3px",
+		[`&.${l.disabled}`]: { "--SvSlider-track": "currentColor" },
+		"@media (prefers-reduced-motion: reduce)": { [`&, & .${l.thumb}, & .${l.track}, & .${l.valueLabel}, & *::before, & *::after`]: { transition: "none" } }
+	}), E = (e) => s(a.slotProps?.[e], s(h.slotProps?.[e], m.slotProps?.[e] ?? {})), D = i(T, m.sx, h.sx, a.sx);
+	return /* @__PURE__ */ o(c, {
+		...w,
+		ref: p,
+		orientation: "horizontal",
+		size: "medium",
+		color: S,
+		track: C,
+		className: r("SvSlider-root", _),
+		sx: D,
 		slotProps: {
-			root: o(T("root"), { sx: E }),
-			thumb: o(T("thumb"), { sx: l }),
-			rail: o(T("rail"), { sx: u }),
-			track: o(T("track"), { sx: d }),
-			input: T("input"),
-			mark: T("mark"),
-			markLabel: T("markLabel"),
-			valueLabel: T("valueLabel")
+			root: s(E("root"), { sx: D }),
+			thumb: s(E("thumb"), { sx: u }),
+			rail: s(E("rail"), { sx: d }),
+			track: s(E("track"), { sx: f }),
+			input: E("input"),
+			mark: E("mark"),
+			markLabel: s(E("markLabel"), { sx: (e) => t(e, "svBody1") }),
+			valueLabel: s(E("valueLabel"), { sx: (e) => t(e, "svBody1Medium") })
 		}
 	});
 });
-export { f as SvSlider };
+export { p as SvSlider };
 
 //# sourceMappingURL=sv-slider.js.map

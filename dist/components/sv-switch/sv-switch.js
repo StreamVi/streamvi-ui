@@ -11,7 +11,7 @@ import c, { switchClasses as l } from "@mui/material/Switch";
 var u = `&:has(> .${l.switchBase}.${l.checked})`, d = `&:has(> .${l.switchBase}.${l.disabled})`;
 function f(t) {
 	return {
-		padding: "4px",
+		padding: "var(--SvSwitch-base-padding)",
 		color: "var(--SvSwitch-thumb-color)",
 		transform: "translateX(var(--SvSwitch-offset))",
 		"&:hover": {
@@ -35,34 +35,41 @@ var p = {
 	backgroundColor: "var(--SvSwitch-track-color)",
 	opacity: "var(--SvSwitch-track-opacity)"
 }, h = i(function(i, o) {
-	let l = t({
+	let h = t({
 		props: {},
 		name: "MuiSwitch"
-	}), h = t({
+	}), g = t({
 		props: {},
 		name: "SvSwitch"
-	}), g = t({
+	}), _ = t({
 		props: i,
 		name: "SvSwitch"
-	}), { className: _, sx: v, slotProps: y, size: b = "medium", color: x = "primary", ...S } = t({
-		props: g,
+	}), { className: v, sx: y, slotProps: b, size: x, icon: S, checkedIcon: C, color: w = "primary", ...T } = t({
+		props: _,
 		name: "MuiSwitch"
-	}), C = (t) => {
-		let n = (t.vars ?? t).palette, r = n[x], i = n.text.secondary;
-		return x === "primary" ? i = e(t).green : r && typeof r == "object" && "main" in r && (i = r.main), {
-			width: b === "small" ? 40 : 42,
-			height: b === "small" ? 24 : 28,
-			padding: b === "small" ? "7px" : "7px 4px",
+	}), E = (t) => {
+		let n = (t.vars ?? t).palette, r = n[w], i = w === "primary" ? `var(--SvSwitch-green, ${e(t).green})` : r && typeof r == "object" && "main" in r ? r.main : n.text.secondary;
+		return {
+			width: 36,
+			height: 20,
+			padding: "5px",
+			"--SvSwitch-base-padding": "2px 0",
+			[`& .${l.input}`]: {
+				left: "calc(-1 * var(--SvSwitch-offset))",
+				width: "36px",
+				height: "20px",
+				top: 0
+			},
 			overflow: "visible",
 			"--SvSwitch-neutral": n.text.secondary,
 			"--SvSwitch-selected": i,
-			"--SvSwitch-thumb-size": b === "small" ? "16px" : "20px",
+			"--SvSwitch-thumb-size": "16px",
 			"--SvSwitch-thumb-color": "var(--SvSwitch-neutral)",
 			"--SvSwitch-track-color": "var(--SvSwitch-neutral)",
 			"--SvSwitch-track-opacity": .32,
 			"--SvSwitch-offset": "0px",
 			[u]: {
-				"--SvSwitch-offset": b === "small" ? "16px" : "14px",
+				"--SvSwitch-offset": "16px",
 				"--SvSwitch-thumb-color": "var(--SvSwitch-selected)",
 				"--SvSwitch-track-color": "var(--SvSwitch-selected)",
 				"--SvSwitch-track-opacity": .6
@@ -90,8 +97,8 @@ var p = {
 				}
 			}
 		};
-	}, w = (e) => s(i.slotProps?.[e], s(h.slotProps?.[e], l.slotProps?.[e] ?? {})), T = (e, t) => {
-		let n = s(w(e), { sx: t });
+	}, D = (e) => s(i.slotProps?.[e], s(g.slotProps?.[e], h.slotProps?.[e] ?? {})), O = (e, t) => {
+		let n = s(D(e), { sx: t });
 		return ((e) => {
 			let t = typeof n == "function" ? n(e) : n;
 			return {
@@ -99,20 +106,20 @@ var p = {
 				sx: (e) => ({ "&&&&": e.unstable_sx(t.sx ?? {}) })
 			};
 		});
-	}, E = r(C, l.sx, h.sx, i.sx);
+	}, k = r(E, h.sx, g.sx, i.sx);
 	return /* @__PURE__ */ a(c, {
-		...S,
-		size: b,
-		color: x,
+		...T,
+		size: "small",
+		color: w,
 		ref: o,
-		className: n("SvSwitch-root", _),
-		sx: E,
+		className: n("SvSwitch-root", v),
+		sx: k,
 		slotProps: {
-			root: s(w("root"), { sx: E }),
-			switchBase: T("switchBase", f),
-			thumb: T("thumb", p),
-			track: T("track", m),
-			input: w("input")
+			root: s(D("root"), { sx: k }),
+			switchBase: O("switchBase", f),
+			thumb: O("thumb", p),
+			track: O("track", m),
+			input: D("input")
 		}
 	});
 });

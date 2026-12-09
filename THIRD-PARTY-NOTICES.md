@@ -13,3 +13,16 @@ replace the font's license.
 
 React, Material UI, Emotion and other runtime dependencies remain external
 packages, distributed with their own licenses and notices.
+
+## Material Symbols
+
+Bundled interface icons are from Google's Material Symbols, distributed under
+Apache License 2.0. The icon artwork is Material Symbols Rounded with FILL=0,
+wght=400, GRAD=0 and opsz=24. Source revision:
+https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web.
+
+The SVG artwork is wrapped in MUI components with its original paths and a
+coordinate transform to the 24 px viewBox. The complete license is included at
+`dist/components/shared/icons/LICENSE.txt` in the npm archive and at
+`src/components/shared/icons/LICENSE.txt` in the source repository. Source paths
+and checksums are recorded in `src/components/shared/icons/sources.json`.
